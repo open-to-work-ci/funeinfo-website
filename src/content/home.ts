@@ -73,9 +73,9 @@ export const cta = {
 };
 
 /**
- * Partenaires (ordre de la maquette). `logo` absent = logo officiel non téléchargeable : le nom est
- * affiché en texte (aucun logo inventé). `displayHeight` en em (relatif à la taille de police de la bande, fluide), comme la maquette).
- * Sources des fichiers : voir la PR (sites officiels / annuaire des membres FIAT-IFTA).
+ * Partenaires (ordre de la maquette). Logos fournis par le client (export Figma « Logo Track »), recadrés
+ * sur leur contenu et convertis en webp ; `displayHeight` en em (relatif à la taille de police de la bande,
+ * donc fluide) respecte les proportions de la maquette. `logo` absent = le nom est affiché en texte.
  */
 export type Partner = {
   name: string;
@@ -83,25 +83,76 @@ export type Partner = {
 };
 
 export const partners: Partner[] = [
-  { name: "POFCI" },
-  { name: "PFGA" },
-  { name: "Global'ys en Afrique" },
-  { name: "PFMP" },
+  {
+    name: "POFCI",
+    logo: { src: "/logos/partners/pofci.webp", width: 514, height: 211, displayHeight: 3.5 },
+  },
+  {
+    name: "PFGA",
+    logo: { src: "/logos/partners/pfga.webp", width: 458, height: 187, displayHeight: 3.1 },
+  },
+  {
+    name: "Global'ys en Afrique",
+    logo: { src: "/logos/partners/globalys.webp", width: 467, height: 194, displayHeight: 3.2 },
+  },
+  {
+    name: "PFMP",
+    logo: { src: "/logos/partners/pfmp.webp", width: 455, height: 192, displayHeight: 3.15 },
+  },
   {
     name: "AfterCare World",
-    logo: { src: "/logos/partners/aftercare-world.webp", width: 357, height: 119, displayHeight: 2.75 },
+    logo: { src: "/logos/partners/aftercare-world.webp", width: 537, height: 180, displayHeight: 2.95 },
   },
-  { name: "OGF", logo: { src: "/logos/partners/ogf.webp", width: 203, height: 87, displayHeight: 2.4 } },
+  {
+    name: "OGF",
+    logo: { src: "/logos/partners/ogf.webp", width: 366, height: 158, displayHeight: 2.6 },
+  },
   {
     name: "Pompes Funèbres de France",
-    logo: { src: "/logos/partners/pompes-funebres-de-france.webp", width: 193, height: 204, displayHeight: 6.2 },
+    logo: { src: "/logos/partners/pompes-funebres-de-france.webp", width: 528, height: 377, displayHeight: 6.25 },
   },
   {
     name: "Magnus Poirier",
-    logo: { src: "/logos/partners/magnus-poirier.webp", width: 264, height: 320, displayHeight: 7.2 },
+    logo: { src: "/logos/partners/magnus-poirier.webp", width: 365, height: 436, displayHeight: 7.2 },
   },
-  { name: "CMPF", logo: { src: "/logos/partners/cmpf.webp", width: 300, height: 300, displayHeight: 6 } },
-  { name: "Anubis" },
-  { name: "NFE" },
-  { name: "Oltre Casa Funeraria" },
+  {
+    name: "CMPF",
+    logo: { src: "/logos/partners/cmpf.webp", width: 395, height: 374, displayHeight: 6.2 },
+  },
+  {
+    name: "Anubis",
+    logo: { src: "/logos/partners/anubis.webp", width: 299, height: 427, displayHeight: 7.05 },
+  },
+  {
+    name: "CFAM Assistance",
+    logo: { src: "/logos/partners/cfam-assistance.webp", width: 350, height: 235, displayHeight: 3.9 },
+  },
+  {
+    name: "NFE",
+    logo: { src: "/logos/partners/nfe.webp", width: 447, height: 218, displayHeight: 3.6 },
+  },
+  {
+    name: "Oltre Casa Funeraria",
+    logo: { src: "/logos/partners/oltre-casa-funeraria.webp", width: 524, height: 333, displayHeight: 5.5 },
+  },
+  {
+    name: "FuneralPass",
+    logo: { src: "/logos/partners/funeralpass.webp", width: 398, height: 176, displayHeight: 2.9 },
+  },
+  {
+    name: "Le Lacydon",
+    logo: { src: "/logos/partners/le-lacydon.webp", width: 286, height: 333, displayHeight: 5.5 },
+  },
+  {
+    name: "As-Salam",
+    logo: { src: "/logos/partners/as-salam.webp", width: 471, height: 396, displayHeight: 6.55 },
+  },
+  {
+    name: "Ivory P&I",
+    logo: { src: "/logos/partners/ivory-pi.webp", width: 1686, height: 159, displayHeight: 1.5 },
+  },
+  {
+    name: "TEI Africa CI",
+    logo: { src: "/logos/partners/tei-africa-ci.webp", width: 1667, height: 250, displayHeight: 2.4 },
+  },
 ];
