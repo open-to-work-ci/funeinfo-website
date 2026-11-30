@@ -20,12 +20,12 @@ function Logos({ hidden = false }: { hidden?: boolean }) {
               alt={hidden ? "" : p.name}
               width={p.logo.width}
               height={p.logo.height}
-              sizes="200px"
+              sizes={`${Math.ceil((p.logo.displayHeight * p.logo.width * 16) / p.logo.height)}px`}
               style={{ height: `${p.logo.displayHeight}em` }}
               className="w-auto max-w-none object-contain"
             />
           ) : (
-            // Logo officiel non téléchargeable : nom en texte (aucun logo inventé).
+            // Pas de logo fourni : nom en texte (aucun logo inventé).
             <span className="whitespace-nowrap font-poppins text-body font-semibold text-ink-secondary">
               {p.name}
             </span>
