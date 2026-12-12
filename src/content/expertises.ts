@@ -21,8 +21,7 @@ export type ExpertiseBannerData = Expertise & {
 // Les fautes de la maquette (« OBSEQUE », « ADMINISTRATIF », « CREMATION », « FUNERAIRE », double
 // espace) sont corrigées à la source ; la casse capitale du design est obtenue par le CSS.
 // TODO(contenu) : textes des bannières Crémation et Assistance dupliqués d'autres bannières : à faire valider.
-// TODO(images) : les visuels de public/expertises-*.webp sont recadrés depuis l'export de la
-// maquette (≈ 1220 px de large, texte et bouton effacés) : à remplacer par les originaux.
+// Visuels de public/expertises-*.webp : photos d'origine du client (« PAGE - EXPERTISE »), webp 2560 px.
 export const expertises: ExpertiseBannerData[] = [
   {
     slug: "rapatriement-de-corps",

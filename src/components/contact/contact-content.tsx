@@ -19,7 +19,7 @@ const accent = "mb-4 block h-1 w-12 rounded-pill bg-brand";
  * « Nos coordonnées » du pays choisi et carte « Localisation » (lien Google Maps).
  * Tout change avec le pays : coordonnées, téléphones, e-mail, texte et carte Google Maps
  * intégrée (un point sur la ville de l'agence, voir `content/contact.ts`).
- * TODO(assets) : photo du siège à fournir ; en attendant, photo d'agence du pays.
+ * Photo du siège (fournie par le client) identique pour tous les pays, comme la maquette.
  */
 export default function ContactContent() {
   const [activeId, setActiveId] = useState(DEFAULT_COUNTRY_ID);
@@ -82,8 +82,9 @@ export default function ContactContent() {
         <aside className={`${card} flex flex-col overflow-hidden p-0 md:p-0`} aria-labelledby="contact-details-title">
           <div className="relative aspect-[322/241] w-full">
             <Image
-              src={active.images[0].src}
-              alt={active.images[0].alt}
+              src="/reseau/siege-contact.webp"
+              alt="Conseillère Fune Info Africa au casque, au centre d’appels du siège"
+
               fill
               sizes="(min-width: 1024px) 33vw, 100vw"
               className="object-cover"

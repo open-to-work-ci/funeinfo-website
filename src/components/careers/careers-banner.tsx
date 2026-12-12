@@ -15,8 +15,7 @@ export default function CareersBanner({ asHeading = false }: { asHeading?: boole
       {/* Légère sur-extension verticale (1,4 % ≈ 5 px à 1905 px) pour absorber le décalage du parallaxe. */}
       <Parallax className="absolute inset-x-0 -inset-y-[1.4%]" distance={5}>
         <div className="relative h-full">
-          {/* TODO: photo d'origine (équipe devant la bannière) à fournir : recadrée depuis la maquette,
-              titre « CARRIÈRES » retouché (inpainting) ; le titre réel est superposé en HTML. */}
+          {/* Photo d'origine du client (« PHOTOS - 1 »), sans titre ; le titre réel est superposé en HTML. */}
           <Image
             src="/carrieres-banniere.webp"
             alt="L’équipe Fune Info Africa devant la bannière « L’assistance funéraire qui soulage !! »"
