@@ -32,7 +32,8 @@ export default function HeroIntroSlide({
       aria-label={label}
       inert={!active}
       className={clsx(
-        "absolute inset-0",
+        // Fond opaque : sinon l'ancienne slide transparaît pendant le balayage (la carte est semi-transparente).
+        "absolute inset-0 bg-sea",
         active
           ? clsx(
               "z-20 opacity-100 motion-reduce:animate-none",

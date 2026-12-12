@@ -94,10 +94,14 @@ export default function HeroSlider({ map }: { map: ReactNode }) {
   // (le navigateur garde le défilement vertical et nous laisse le geste horizontal). Pendant le
   // geste, textes et cartes suivent le doigt ; au relâchement, au-delà du seuil on change de slide.
   const gesture = useRef<{ x: number; y: number; horizontal: boolean | null } | null>(null);
+  const dragged = useRef(false);
   const [dragX, setDragX] = useState(0);
   const onPointerDown = (e: React.PointerEvent) => {
-    if (e.pointerType !== "touch") return;
+    // Doigt / stylet partout ; souris seulement sur mobile (fenêtre étroite ou émulation), où il n'y a pas de flèches.
+    if (e.pointerType === "mouse" && (e.button !== 0 || !window.matchMedia("(max-width: 767px)").matches)) return;
+    dragged.current = false;
     gesture.current = { x: e.clientX, y: e.clientY, horizontal: null };
+    if (e.pointerType === "mouse") e.currentTarget.setPointerCapture(e.pointerId);
   };
   const onPointerMove = (e: React.PointerEvent) => {
     const g = gesture.current;
@@ -105,7 +109,10 @@ export default function HeroSlider({ map }: { map: ReactNode }) {
     const dx = e.clientX - g.x;
     const dy = e.clientY - g.y;
     if (g.horizontal === null && Math.hypot(dx, dy) > 8) g.horizontal = Math.abs(dx) > Math.abs(dy);
-    if (g.horizontal) setDragX(Math.max(-SWIPE_MAX_PX, Math.min(SWIPE_MAX_PX, dx * 0.5)));
+    if (g.horizontal) {
+      dragged.current = true;
+      setDragX(Math.max(-SWIPE_MAX_PX, Math.min(SWIPE_MAX_PX, dx * 0.5)));
+    }
   };
   const endGesture = (e: React.PointerEvent, cancelled = false) => {
     const g = gesture.current;
@@ -124,11 +131,19 @@ export default function HeroSlider({ map }: { map: ReactNode }) {
       ref={rootRef}
       aria-roledescription="carrousel"
       aria-label="Présentation du réseau Fune Info Africa"
-      className="relative flex min-h-[max(28rem,calc(100svh-var(--spacing-header)))] touch-pan-y flex-col overflow-hidden bg-sea text-surface lg:block"
+      className="relative flex min-h-[max(28rem,calc(100svh-var(--spacing-header)))] touch-pan-y flex-col overflow-hidden max-md:select-none bg-sea text-surface lg:block"
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
       onPointerUp={(e) => endGesture(e)}
       onPointerCancel={(e) => endGesture(e, true)}
+      onClickCapture={(e) => {
+        // Un glissement ne doit pas déclencher le lien (téléphone…) sous le doigt.
+        if (dragged.current) {
+          e.preventDefault();
+          e.stopPropagation();
+          dragged.current = false;
+        }
+      }}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       onFocus={(e) => {
