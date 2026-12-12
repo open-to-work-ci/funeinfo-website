@@ -153,7 +153,7 @@ export default function HeroSlider({ map }: { map: ReactNode }) {
       {/* Zone haute : photo de fond + infos (desktop : calques posés sur tout le hero). */}
       <div className="relative flex-1 pb-[calc(24%+1.5rem)] md:pb-[calc(20%+1.5rem)] lg:contents">
         {slides.map((s, i) => (
-          <HeroCountrySlide key={s.countryId} country={s.country} active={i === activeCountry} enter={enter} />
+          <HeroCountrySlide key={s.countryId} background={s.background} active={i === activeCountry} enter={enter} />
         ))}
         <HeroGuideLine visible={active > 0} seq={nav.seq} />
         <div

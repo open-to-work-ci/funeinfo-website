@@ -17,7 +17,7 @@ export function EternityLink({ className }: { className?: string }) {
   );
 }
 
-/** Logo FIAT-IFTA (lien externe). SVG redessiné : à remplacer par le fichier officiel. */
+/** Logo FIAT-IFTA officiel (lien externe), fourni par le client. */
 export function FiatIftaLink({
   className,
   imageClassName,
@@ -36,10 +36,10 @@ export function FiatIftaLink({
       )}
     >
       <Image
-        src="/logo-fiat-ifta.svg"
+        src="/logo-fiat-ifta.webp"
         alt="FIAT-IFTA, The World Organisation of Funeral Operatives"
-        width={127}
-        height={62}
+        width={620}
+        height={324}
         sizes="8rem"
         className={clsx("h-[3.9rem] w-auto", imageClassName)}
       />
