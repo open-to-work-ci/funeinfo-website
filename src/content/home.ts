@@ -21,17 +21,18 @@ export type HeroCountrySlide = {
   city: string;
   /** Classe Tailwind du panneau de couleur unie (tokens `--color-hero-*` de globals.css). */
   panelClass: string;
+  /** Photo de fond du volet gauche (export de la maquette, webp). */
+  background: { src: string };
 };
 
 // Slides 2 à 5 : les 4 pays, dans l'ordre de la vidéo de la maquette.
-// TODO(assets) : photos de fond des 4 pays à fournir (drapeau + pont d'Abidjan, tour Eiffel,
-// pont de Brazzaville au crépuscule, lettres « Guinée » de Conakry). En attendant, le fond est
-// la photo d'agence agrandie, floutée et assombrie (voir `hero-country-slide.tsx`).
+// Photos de fond : exports du client (« PAGE D'ACCUEIL.zip »), webp 2560 px de large (skyline
+// d'Abidjan, tour Eiffel, pont de Brazzaville, bateaux de Conakry), liserés blancs recadrés.
 export const heroCountries: HeroCountrySlide[] = [
-  { countryId: "cote-d-ivoire", city: "Abidjan", panelClass: "bg-hero-abidjan" },
-  { countryId: "france", city: "Paris", panelClass: "bg-hero-paris" },
-  { countryId: "congo", city: "Brazzaville", panelClass: "bg-hero-brazzaville" },
-  { countryId: "guinee", city: "Conakry", panelClass: "bg-hero-conakry" },
+  { countryId: "cote-d-ivoire", city: "Abidjan", panelClass: "bg-hero-abidjan", background: { src: "/accueil/hero-abidjan.webp" } },
+  { countryId: "france", city: "Paris", panelClass: "bg-hero-paris", background: { src: "/accueil/hero-paris.webp" } },
+  { countryId: "congo", city: "Brazzaville", panelClass: "bg-hero-brazzaville", background: { src: "/accueil/hero-brazzaville.webp" } },
+  { countryId: "guinee", city: "Conakry", panelClass: "bg-hero-conakry", background: { src: "/accueil/hero-conakry.webp" } },
 ];
 
 export const intro = {
@@ -62,8 +63,6 @@ export const tagline = {
   text: "Notre couverture internationale n’est pas une promesse : elle repose sur des rapatriements effectivement réalisés et un réseau de partenaires mobilisés selon le pays de départ et de destination.",
 };
 
-// TODO: photo « deux mains qui se tiennent » recadrée depuis la maquette (263 px de large, basse
-// résolution) : à remplacer par l’export d’origine.
 export const cta = {
   title: "Une question, une urgence, ou besoin d’information ?",
   subtitle: "Parlons-en simplement, à votre rythme.",

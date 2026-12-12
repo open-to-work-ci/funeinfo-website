@@ -1,4 +1,3 @@
-import type { Country } from "@/content/countries";
 import clsx from "clsx";
 import Image from "next/image";
 
@@ -7,22 +6,19 @@ import Image from "next/image";
  * haute sur mobile). La slide qui devient active balaie le volet à la verticale (entre par
  * le bas, ou par le haut au retour) par-dessus l'ancienne, qui reste dessous le temps du
  * balayage puis disparaît.
- *
- * TODO(assets) : photos de fond des 4 pays à fournir (drapeau + pont d'Abidjan, tour
- * Eiffel, pont de Brazzaville, lettres « Guinée »). Provisoire : photo d'agence
- * nette, assombrie (voile 45 %) pour garder le texte lisible.
+ * Photo fournie par le client (`heroCountries[].background`), assombrie par un voile
+ * (55 %) pour garder le texte lisible.
  */
 export default function HeroCountrySlide({
-  country,
+  background,
   active,
   enter,
 }: {
-  country: Country;
+  background: { src: string };
   active: boolean;
   /** Sens d'entrée : « up » (suivant, par le bas) ou « down » (précédent, par le haut). */
   enter: "up" | "down";
 }) {
-  const image = country.images[0];
   return (
     <div
       aria-hidden="true"
@@ -40,14 +36,14 @@ export default function HeroCountrySlide({
         )}
       >
         <Image
-          src={image.src}
+          src={background.src}
           alt=""
           fill
           sizes="(min-width: 1024px) 65vw, 100vw"
           className="object-cover"
         />
       </div>
-      <div className="absolute inset-0 bg-black/45" />
+      <div className="absolute inset-0 bg-black/55" />
     </div>
   );
 }

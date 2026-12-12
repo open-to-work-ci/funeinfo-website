@@ -18,9 +18,10 @@ export type Country = {
 export const DEFAULT_COUNTRY_ID = "cote-d-ivoire";
 
 // TODO(client) : relecture des coordonnées avant mise en ligne.
-// TODO(assets) : les images ci-dessous sont des recadrages provisoires extraits des
-// maquettes Figma (docs/design/screenshots) ; à remplacer par les photos d’origine.
-// Congo, France, Guinée : galerie complète à fournir (1 seule image pour l’instant).
+// Première photo de chaque pays : export d'origine fourni par le client (webp 1600 px).
+// TODO(assets) : les autres images sont des recadrages provisoires extraits des maquettes Figma
+// (docs/design/screenshots) ; à remplacer par les photos d’origine. France, Guinée : galerie
+// complète à fournir (1 seule image pour l’instant).
 export const countries: Country[] = [
   {
     id: "cote-d-ivoire",
@@ -42,7 +43,10 @@ export const countries: Country[] = [
     address: "N° 08, rue Orsy, Poto-Poto, la gare.",
     email: "brazzaville@fune.info",
     phones: ["+242 06 542 16 33", "+242 06 752 06 06"],
-    images: [{ src: "/reseau/congo-bureau.webp", alt: "Agence de Brazzaville — bureau de réception" }],
+    images: [
+      { src: "/reseau/congo-facade.webp", alt: "Agence de Brazzaville — façade Pompes Funèbres de France et panneau de services" },
+      { src: "/reseau/congo-bureau.webp", alt: "Agence de Brazzaville — bureau de réception" },
+    ],
   },
   {
     id: "france",
