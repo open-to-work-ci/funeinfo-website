@@ -3,18 +3,16 @@
 import { AnimatePresence, motion, useReducedMotion, type Variants } from "motion/react";
 import { countries, DEFAULT_COUNTRY_ID, type Country } from "@/content/countries";
 import CountryInfo from "./country-info";
-import GalleryMosaic, { GalleryGhost } from "./gallery-mosaic";
+import CountryMosaicImage, { MosaicGhost } from "./country-mosaic";
 
 /**
  * Panneau d'un pays (role="tabpanel") : infos + galerie. Au changement d'onglet,
- * fondu/glissement (`AnimatePresence`) puis vignettes qui se recomposent en cascade.
+ * fondu/glissement (`AnimatePresence`) puis apparition de la mosaïque.
  * La hauteur est réservée par une copie invisible du plus grand contenu (toutes les
- * infos empilées + la plus grande mosaïque) : aucun saut de hauteur entre onglets.
+ * infos empilées + la plus haute mosaïque) : aucun saut de hauteur entre onglets.
  * Tout est désactivé avec `prefers-reduced-motion`.
  * Usage : `<CountryPanel country={country} />`
  */
-const maxImages = Math.max(...countries.map((c) => c.images.length));
-
 const panel: Variants = {
   hidden: { opacity: 0, x: 24 },
   show: {
@@ -39,7 +37,7 @@ export default function CountryPanel({ country }: { country: Country }) {
           ))}
         </div>
         <div className="mt-4">
-          <GalleryGhost count={maxImages} />
+          <MosaicGhost />
         </div>
       </div>
 
@@ -58,7 +56,7 @@ export default function CountryPanel({ country }: { country: Country }) {
         >
           <CountryInfo country={country} />
           <div className="mt-4">
-            <GalleryMosaic images={country.images} priorityFirst={country.id === DEFAULT_COUNTRY_ID} />
+            <CountryMosaicImage mosaic={country.mosaic} priority={country.id === DEFAULT_COUNTRY_ID} />
           </div>
         </motion.div>
       </AnimatePresence>
