@@ -4,6 +4,9 @@ import Button from "../ui/button";
 import Reveal from "../ui/reveal";
 import NewsCard from "./news-card";
 
+/** Nombre de cartes sur l'accueil (les autres sont sur la page Actualités). */
+const HOME_COUNT = 3;
+
 /** Actualités : 3 cartes (3 → 2 → 1 colonne) en cascade sur fond rose très pâle. */
 export default function NewsSection() {
   return (
@@ -18,7 +21,7 @@ export default function NewsSection() {
           as="ul"
           className="mt-fi-24 grid gap-fi-24 md:mt-fi-40 md:grid-cols-2 lg:grid-cols-3"
         >
-          {news.map((item) => (
+          {news.slice(0, HOME_COUNT).map((item) => (
             <StaggerItem as="li" key={item.slug}>
               <NewsCard item={item} />
             </StaggerItem>

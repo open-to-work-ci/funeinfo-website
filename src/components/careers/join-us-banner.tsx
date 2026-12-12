@@ -19,7 +19,7 @@ export default function JoinUsBanner() {
           <JoinUsPanel className="absolute -inset-x-4 bottom-0 top-[calc(60cqw_-_3rem)] bg-join md:inset-x-auto md:bottom-[4.5%] md:left-[49.1%] md:right-[calc(50%_-_50vw)] md:top-[4.5%]" />
 
           <ImageReveal className="relative aspect-[5/3] md:col-start-2">
-            {/* TODO: photo de groupe d'origine à fournir : recadrée depuis la maquette. */}
+            {/* Photo de groupe d'origine du client (« PHOTOS 2 »). */}
             <Image
               src="/carrieres-rejoignez-nous.webp"
               alt="Photo de groupe des équipes Fune Info Africa dans le jardin du siège"
