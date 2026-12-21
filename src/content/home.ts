@@ -19,8 +19,6 @@ export type HeroCountrySlide = {
   countryId: string;
   /** Ville affichée avant le pays (« Abidjan , Côte d'Ivoire »). */
   city: string;
-  /** Classe Tailwind du panneau de couleur unie (tokens `--color-hero-*` de globals.css). */
-  panelClass: string;
   /** Photo de fond du volet gauche (export de la maquette, webp). */
   background: { src: string };
 };
@@ -29,10 +27,10 @@ export type HeroCountrySlide = {
 // Photos de fond : exports du client (« PAGE D'ACCUEIL.zip »), webp 2560 px de large (skyline
 // d'Abidjan, tour Eiffel, pont de Brazzaville, bateaux de Conakry), liserés blancs recadrés.
 export const heroCountries: HeroCountrySlide[] = [
-  { countryId: "cote-d-ivoire", city: "Abidjan", panelClass: "bg-hero-abidjan", background: { src: "/accueil/hero-abidjan.webp" } },
-  { countryId: "france", city: "Paris", panelClass: "bg-hero-paris", background: { src: "/accueil/hero-paris.webp" } },
-  { countryId: "congo", city: "Brazzaville", panelClass: "bg-hero-brazzaville", background: { src: "/accueil/hero-brazzaville.webp" } },
-  { countryId: "guinee", city: "Conakry", panelClass: "bg-hero-conakry", background: { src: "/accueil/hero-conakry.webp" } },
+  { countryId: "cote-d-ivoire", city: "Abidjan", background: { src: "/accueil/hero-abidjan.webp" } },
+  { countryId: "france", city: "Paris", background: { src: "/accueil/hero-paris.webp" } },
+  { countryId: "congo", city: "Brazzaville", background: { src: "/accueil/hero-brazzaville.webp" } },
+  { countryId: "guinee", city: "Conakry", background: { src: "/accueil/hero-conakry.webp" } },
 ];
 
 export const intro = {
