@@ -56,4 +56,5 @@ export const navItems: NavItem[] = [
     },
   },
   { label: "Carrières", href: "/carrieres" },
+  { label: "Contactez-nous", href: "/contact" },
 ];

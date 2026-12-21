@@ -22,14 +22,14 @@ export default function Page() {
       {/* Ancres : html a déjà scroll-padding-top = hauteur du header */}
       <GroupSection id="engagements" className="pt-7">
         <Reveal>
-          <h2 className="font-poppins text-kicker font-bold uppercase text-brand">Nos engagements</h2>
+          <h2 className="font-poppins text-kicker-lg font-bold uppercase text-brand">Nos engagements</h2>
         </Reveal>
         <EngagementsGrid />
       </GroupSection>
 
       <GroupSection id="reseau" tone="surface" className="md:pb-26">
         <Reveal>
-          <Kicker>Notre réseau</Kicker>
+          <Kicker size="lg">Notre réseau</Kicker>
           <h2 className="mb-6 mt-fi-24 font-poppins text-heading font-bold">
             Où souhaitez-vous être accompagné ?
           </h2>

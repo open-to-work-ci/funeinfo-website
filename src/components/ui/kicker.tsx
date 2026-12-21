@@ -9,16 +9,20 @@ import type { ReactNode } from "react";
 export default function Kicker({
   children,
   wide = false,
+  size = "md",
   className,
 }: {
   children: ReactNode;
   wide?: boolean;
+  /** `lg` : titres de section agrandis (page Notre groupe). */
+  size?: "md" | "lg";
   className?: string;
 }) {
   return (
     <p
       className={clsx(
-        "font-poppins text-kicker font-bold uppercase text-brand",
+        "font-poppins font-bold uppercase text-brand",
+        size === "lg" ? "text-kicker-lg" : "text-kicker",
         wide ? "tracking-[0.2em]" : "tracking-normal",
         className,
       )}

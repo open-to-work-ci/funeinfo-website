@@ -9,8 +9,8 @@ export const metadata: Metadata = {
     "Rapatriement de corps, organisation d’obsèques, crémation, assistance administrative, logistique et transport : un même interlocuteur suit votre dossier du début à la fin.",
 };
 
-// TODO(destination) : pages de détail non maquettées, lien provisoire vers le contact.
-const DETAIL_HREF = "mailto:contact@fune.info";
+// Chaque bannière renvoie vers la page Contact (demande du client).
+const DETAIL_HREF = "/contact";
 
 export default function Page() {
   return (

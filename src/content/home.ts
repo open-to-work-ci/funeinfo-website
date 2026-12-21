@@ -37,7 +37,7 @@ export const intro = {
   title: "FUNE INFO AFRICA",
   titleTail: ", L’après dès maintenant",
   paragraphs: [
-    "La qualité de notre travail se définit par la constance, l’intégrité et le respect de chaque famille que nous servons. Nous savons que la confiance est essentielle dans les moments difficiles, c’est pourquoi chaque interaction est menée avec professionnalisme, discrétion et une réelle bienveillance.",
+    "La qualité de notre travail se définit par la constance, l’intégrité et le respect de chaque famille que nous servons.\nNous savons que la confiance est essentielle dans les moments difficiles, c’est pourquoi chaque interaction est menée avec professionnalisme, discrétion et une réelle bienveillance.",
     "Notre approche repose sur des principes clairs plutôt que sur des routines rigides.",
   ],
 };

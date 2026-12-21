@@ -1,5 +1,6 @@
 import { intro } from "@/content/home";
 import Image from "next/image";
+import { Fragment } from "react";
 import Reveal from "../ui/reveal";
 
 /**
@@ -25,7 +26,15 @@ export default function Intro() {
         </div>
         <div className="mt-fi-24 max-w-[75rem] space-y-[1.4em] text-intro-body leading-[1.26] text-ink">
           {intro.paragraphs.map((p) => (
-            <p key={p}>{p}</p>
+            <p key={p}>
+              {/* « \n » dans le texte = retour à la ligne (<br />) */}
+              {p.split("\n").map((line, i) => (
+                <Fragment key={i}>
+                  {i > 0 && <br />}
+                  {line}
+                </Fragment>
+              ))}
+            </p>
           ))}
         </div>
       </Reveal>
