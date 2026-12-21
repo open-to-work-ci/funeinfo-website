@@ -11,7 +11,6 @@ import HeroCountryInfo from "./hero-country-info";
 import HeroCountrySlide from "./hero-country-slide";
 import HeroGuideLine from "./hero-guide-line";
 import HeroIntroSlide from "./hero-intro-slide";
-import HeroPanel from "./hero-panel";
 
 /** Slides pays : données de `countries.ts` + habillage (ville, couleur) de `home.ts`. */
 const slides = heroCountries.flatMap((s) => {
@@ -165,11 +164,13 @@ export default function HeroSlider({ map }: { map: ReactNode }) {
         enter={nav.seq > 0 ? enter : undefined}
       />
 
-      {/* Zone haute : photo de fond + infos (desktop : calques posés sur tout le hero). */}
-      <div className="relative flex-1 pb-[calc(24%+1.5rem)] md:pb-[calc(20%+1.5rem)] lg:contents">
-        {slides.map((s, i) => (
-          <HeroCountrySlide key={s.countryId} background={s.background} active={i === activeCountry} enter={enter} />
-        ))}
+      {/* Photos de fond : chaque slide pays occupe tout le hero (plus de panneau de couleur). */}
+      {slides.map((s, i) => (
+        <HeroCountrySlide key={s.countryId} background={s.background} active={i === activeCountry} enter={enter} />
+      ))}
+
+      {/* Zone haute : infos (desktop : calques posés sur tout le hero). */}
+      <div className="relative flex-1 pb-[calc(31%+1.5rem)] md:pb-[calc(25%+1.5rem)] lg:contents">
         <HeroGuideLine visible={active > 0} seq={nav.seq} />
         <div
           style={dragStyle}
@@ -189,12 +190,12 @@ export default function HeroSlider({ map }: { map: ReactNode }) {
         </div>
       </div>
 
-      {/* Cartes : défilé latéral, à cheval sur la jonction photo / panneau. */}
+      {/* Cartes : défilé latéral, plus grandes, posées sur la photo. */}
       <div className="relative h-0 lg:contents">
         <div
           style={dragStyle}
           className={clsx(
-            "pointer-events-none absolute left-[8%] top-0 z-30 aspect-[1.3] w-[62%] [--card-exit:calc(10vw+100%)] lg:[--card-exit:calc(72vw+50%)] -translate-y-1/2 transition-opacity duration-700 motion-reduce:transition-none md:w-[52%] lg:left-[70.35%] lg:top-[27%] lg:w-[min(34%,calc((100svh-var(--spacing-header))*0.61))] lg:-translate-x-1/2 lg:translate-y-0",
+            "pointer-events-none absolute left-[6%] top-0 z-30 aspect-[1.3] w-[78%] [--card-exit:calc(10vw+100%)] lg:[--card-exit:calc(76vw+50%)] -translate-y-1/2 transition-opacity duration-700 motion-reduce:transition-none md:w-[62%] lg:left-[74%] lg:top-[20%] lg:w-[min(40%,calc((100svh-var(--spacing-header))*0.78))] lg:-translate-x-1/2 lg:translate-y-0",
             active === 0 && "max-lg:opacity-0",
           )}
         >
@@ -204,13 +205,12 @@ export default function HeroSlider({ map }: { map: ReactNode }) {
         </div>
       </div>
 
-      {/* Zone basse : panneau de couleur + boutons et compteur. */}
-      <div className="relative pb-8 pt-[calc(24%+1.5rem)] md:pt-[calc(20%+1.5rem)] lg:contents">
-        <HeroPanel slides={heroCountries} active={activeCountry} />
+      {/* Zone basse : boutons (desktop et tablette). */}
+      <div className="relative pb-8 pt-[calc(31%+1.5rem)] md:pt-[calc(25%+1.5rem)] lg:contents">
         <HeroControls
           onPrev={prev}
           onNext={next}
-          className="relative px-[8%] lg:absolute lg:bottom-[clamp(1.5rem,17.3%,14rem)] lg:left-[55%] lg:p-0"
+          className="relative px-[8%] lg:absolute lg:bottom-[clamp(1.5rem,12%,12rem)] lg:left-[54%] lg:p-0"
         />
       </div>
     </section>
