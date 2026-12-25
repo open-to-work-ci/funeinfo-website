@@ -4,7 +4,7 @@ import {
   NETWORK_COUNTRIES,
   WORLD_VIEWBOX,
 } from "@/content/world-map";
-import { countries } from "@/content/countries";
+import { getCountries } from "@/lib/site-content";
 import { BASE_COUNTRY_ID, MAP_INFO_SOURCES } from "@/content/world-map-styles";
 import { Parallax } from "../ui/motion";
 import MapCountries from "./map-countries";
@@ -12,16 +12,6 @@ import MapInteractive, { type MapInfo } from "./map-interactive";
 
 const names = Object.values(NETWORK_COUNTRIES);
 const ariaLabel = `Carte du monde : pays couverts par le réseau Fune Info Africa : ${names.join(", ")}.`;
-/** Infos de la bulle : tous les pays du réseau (nom), avec adresse et téléphones quand une agence existe. */
-const infos: Record<string, MapInfo> = Object.fromEntries(
-  Object.entries(NETWORK_COUNTRIES).map(([id, name]) => {
-    const agency = countries.find((c) => c.id === MAP_INFO_SOURCES[id]);
-    return [
-      id,
-      { name, base: id === BASE_COUNTRY_ID, address: agency?.address, phones: agency?.phones },
-    ];
-  }),
-);
 const focusable = Object.keys(MAP_INFO_SOURCES);
 const base = COUNTRY_LABELS.find((l) => l.id === BASE_COUNTRY_ID);
 
@@ -35,8 +25,19 @@ const COUNTRY_LABEL_SCALE = 0.85;
  * Interactions : bulle d'info et nom du pays au survol / focus / tap, pulsation de la base (Côte
  * d'Ivoire), apparition en vague depuis la base (voir `MapInteractive`).
  */
-export default function WorldMap() {
+export default async function WorldMap() {
   const { width, height } = WORLD_VIEWBOX;
+  const countries = await getCountries();
+  /** Infos de la bulle : tous les pays du réseau (nom), avec adresse et téléphones quand une agence existe. */
+  const infos: Record<string, MapInfo> = Object.fromEntries(
+    Object.entries(NETWORK_COUNTRIES).map(([id, name]) => {
+      const agency = countries.find((c) => c.id === MAP_INFO_SOURCES[id]);
+      return [
+        id,
+        { name, base: id === BASE_COUNTRY_ID, address: agency?.address, phones: agency?.phones },
+      ];
+    }),
+  );
   return (
     <section className="bg-surface pb-fi-24 md:pb-0" aria-label="Pays couverts par le réseau">
       <Parallax className="w-full" distance={22}>

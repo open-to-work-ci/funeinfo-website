@@ -1,4 +1,4 @@
-import { stats } from "@/content/home";
+import { getStats } from "@/lib/site-content";
 import clsx from "clsx";
 import { Fragment } from "react";
 import { Stagger, StaggerItem } from "../ui/motion";
@@ -11,7 +11,8 @@ const AGENCIES = 4;
  * Chiffres clés : 4 agences puis 3 réalisations, centrés (retour à la ligne naturel
  * du conteneur) ; en cascade à l'entrée dans l'écran, compteurs animés de 0 à la valeur.
  */
-export default function Stats() {
+export default async function Stats() {
+  const stats = await getStats();
   return (
     <section
       className="bg-surface px-4 pb-fi-40 pt-fi-16 md:px-6 md:pb-[5.3vw] md:pt-0"
