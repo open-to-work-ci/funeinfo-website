@@ -43,6 +43,17 @@ const CONTACT_DRAFT: LegalDraft = {
   ],
 };
 
+const NEWSLETTER_DRAFT: LegalDraft = {
+  title: "Newsletter",
+  paragraphs: [
+    "Lorsque vous vous abonnez à notre newsletter, nous recueillons votre adresse e-mail. Votre inscription n’est effective qu’après avoir cliqué sur le lien de confirmation reçu par e-mail.",
+    "Elle sert uniquement à vous envoyer la newsletter. Le traitement repose sur votre consentement.",
+    "Nous mesurons les ouvertures des messages et les clics sur leurs liens.",
+    "Chaque envoi contient un lien de désinscription.",
+    RIGHTS,
+  ],
+};
+
 export const LEGAL_PLACEHOLDER = {
   heading: "Contenu à rédiger",
   intro:
@@ -68,6 +79,7 @@ export const LEGAL_PAGES = {
     drafts: [
       APPLICATION_DRAFT,
       CONTACT_DRAFT,
+      NEWSLETTER_DRAFT,
     ],
     topics: [
       "Responsable du traitement et contact",
