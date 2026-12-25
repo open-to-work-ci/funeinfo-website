@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, type ReactNode } from "react";
+import { startTransition, useActionState, useEffect, useRef, type FormEvent, type ReactNode } from "react";
 import Link from "next/link";
 import { ChevronDown, Mail, MessageSquare, Send, User } from "lucide-react";
 import { sendContactMessage } from "@/app/actions/contact";
@@ -71,10 +71,22 @@ function Field({
 export default function ContactForm({ country }: { country: string }) {
   const [state, action, pending] = useActionState(submit, CONTACT_INITIAL_STATE);
   const { errors, values } = state;
+  const form = useRef<HTMLFormElement>(null);
+  useEffect(() => {
+    if (state.status === "success") form.current?.reset();
+  }, [state]);
+
+  // Envoi manuel : React ne réinitialise pas le formulaire, la saisie reste entière après un échec.
+  function onSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const formData = new FormData(event.currentTarget);
+    startTransition(() => action(formData));
+  }
+
   const describe = (id: string, key: keyof ContactState["errors"]) => (errors[key] ? `${id}-error` : undefined);
 
   return (
-    <form action={action} noValidate className="flex flex-col gap-4">
+    <form ref={form} action={action} onSubmit={onSubmit} noValidate className="flex flex-col gap-4">
       <input type="hidden" name="pays" value={country} />
       <div className="grid gap-4 md:grid-cols-2">
         <Field id="contact-name" label="Nom" icon={<User className="size-5" />} error={errors.name}>

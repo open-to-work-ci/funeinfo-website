@@ -17,6 +17,17 @@ export default function LegalPage({ page }: { page: LegalPageData }) {
               <li key={t}>{t}</li>
             ))}
           </ul>
+          {page.drafts?.map((d) => (
+            <section key={d.title} className="space-y-3 border-t border-line pt-6">
+              <h2 className="text-section font-bold">{d.title}</h2>
+              <p className="text-label font-semibold uppercase text-brand">Texte proposé, à valider</p>
+              {d.paragraphs.map((p) => (
+                <p key={p} className="text-body">
+                  {p}
+                </p>
+              ))}
+            </section>
+          ))}
         </div>
       </Section>
     </>

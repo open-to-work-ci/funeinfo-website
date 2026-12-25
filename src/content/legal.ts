@@ -11,6 +11,25 @@ export type LegalPage = {
   title: string;
   /** Rubriques attendues, pour guider la rédaction (aucune information juridique n'est inventée). */
   topics: string[];
+  /** Textes proposés, à faire valider par le client avant mise en ligne. */
+  drafts?: LegalDraft[];
+};
+
+export type LegalDraft = { title: string; paragraphs: string[] };
+
+// TODO: texte proposé, à faire valider par le client (adresse de contact comprise).
+const RIGHTS =
+  "Vous pouvez à tout moment demander l’accès à vos données, leur correction ou leur suppression, et retirer votre consentement, en écrivant à : [adresse à fournir par le client].";
+
+const CONTACT_DRAFT: LegalDraft = {
+  title: "Messages de contact",
+  paragraphs: [
+    "Lorsque vous nous écrivez avec le formulaire de contact, nous recueillons votre nom, votre adresse e-mail, le sujet, votre message et le pays affiché sur la page.",
+    "Ces informations servent uniquement à répondre à votre demande. Le traitement repose sur votre consentement.",
+    "Seules les personnes chargées de répondre au sein du groupe y ont accès.",
+    "Vos messages sont supprimés automatiquement 12 mois après leur envoi.",
+    RIGHTS,
+  ],
 };
 
 export const LEGAL_PLACEHOLDER = {
@@ -35,6 +54,9 @@ export const LEGAL_PAGES = {
   },
   privacy: {
     title: "Politique de confidentialité",
+    drafts: [
+      CONTACT_DRAFT,
+    ],
     topics: [
       "Responsable du traitement et contact",
       "Données collectées (newsletter, candidatures, contact)",
