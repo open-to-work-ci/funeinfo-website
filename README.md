@@ -41,7 +41,7 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 | --- | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | URL publique du site (sans slash final) : `metadataBase`, canonical, sitemap, JSON-LD | `https://fune.info` (provisoire, à remplacer par le domaine de production) |
 | `NEXT_PUBLIC_ETERNITY_URL` | Lien externe « ETERNITY » du header | `https://example.com` (à fournir) |
-| `API_URL` | Serveur seulement, lue à l'exécution. Adresse de l'API des actualités, préfixe `/api` compris : `http://127.0.0.1:3001/api` | aucune (les actualités s'affichent comme indisponibles) |
-| `TRUSTED_PROXY_HOPS` | Serveur seulement. Nombre de proxys de confiance devant le site (`1` derrière un nginx qui ajoute `X-Forwarded-For`), pour transmettre l'adresse du visiteur à l'API | `0` (rien n'est transmis : tous les visiteurs partagent la limite de débit) |
+| `API_URL` | Serveur seulement, lue à l'exécution. Adresse de l'API, préfixe `/api` compris : `http://127.0.0.1:3001/api` | aucune (actualités et offres s'affichent comme indisponibles, aucun envoi n'aboutit) |
+| `TRUSTED_PROXY_HOPS` | Serveur seulement. Nombre de proxys de confiance devant le site (`1` derrière un nginx qui ajoute `X-Forwarded-For`), pour transmettre l'adresse du visiteur à l'API. Inutile sur Vercel | `0` hors Vercel (rien n'est transmis : tous les visiteurs partagent la limite de débit) |
 
 Les déploiements Vercel hors production (`VERCEL_ENV` ≠ `production`) renvoient un `robots.txt` qui interdit tout et une balise `noindex`.
