@@ -3,6 +3,7 @@ import Button from "@/components/ui/button";
 import { Stagger, StaggerItem } from "@/components/ui/motion";
 import { HR_EMAIL, mailtoHr } from "@/content/jobs";
 import type { Job } from "@/content/types";
+import { formatNewsDate } from "@/lib/news";
 import JobSection, { BulletList } from "./job-section";
 import OfferHeading from "./offer-heading";
 
@@ -17,6 +18,10 @@ export default function JobDetail({ job }: { job: Job }) {
         <OfferHeading as="h1">
           {job.title}&nbsp;<span aria-hidden>…</span>
         </OfferHeading>
+        {/* TODO: date limite non maquettée, à valider. */}
+        <p className="mt-fi-16 font-sans text-small text-ink">
+          Candidatures reçues jusqu’au <time dateTime={job.deadline}>{formatNewsDate(job.deadline)}</time>
+        </p>
       </StaggerItem>
 
       {job.missions && job.missions.length > 0 && (

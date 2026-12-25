@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { HoverLift } from "@/components/ui/motion";
-import type { Job } from "@/content/types";
+import type { JobSummary } from "@/content/types";
 
 /** Carte d'offre grise : toute la carte est un lien vers `/carrieres/[slug]` ; une flèche apparaît au survol. */
-export default function JobCard({ job }: { job: Job }) {
+export default function JobCard({ job }: { job: JobSummary }) {
   return (
     <HoverLift className="h-full">
       <Link

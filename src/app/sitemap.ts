@@ -1,10 +1,11 @@
 import type { MetadataRoute } from "next";
-import { jobs } from "@/content/jobs";
+import type { JobSummary } from "@/content/types";
+import { listJobs } from "@/lib/jobs-api";
 import { newsHref, type NewsSummary } from "@/lib/news";
 import { listNews } from "@/lib/news-api";
 import { IS_INDEXABLE, SITE_URL } from "@/lib/site";
 
-// Calculé à chaque demande : les actualités viennent de l'API.
+// Calculé à chaque demande : actualités et offres viennent de l'API.
 export const dynamic = "force-dynamic";
 
 /** Taille de page maximale de l'API. */
@@ -22,7 +23,13 @@ async function allNews(): Promise<NewsSummary[]> {
   return items;
 }
 
-/** Pages statiques, actualités publiées et offres d'emploi (`src/content/jobs.ts`). */
+/** Offres en ligne ; API en panne : le plan garde les autres pages. */
+async function allJobs(): Promise<JobSummary[]> {
+  const result = await listJobs();
+  return result.ok ? result.jobs : [];
+}
+
+/** Pages statiques, actualités publiées et offres d'emploi en ligne. */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   if (!IS_INDEXABLE) return [];
   const lastModified = new Date();
@@ -45,7 +52,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: n.date,
       priority: 0.4,
     })),
-    ...jobs.map((job) => ({
+    ...(await allJobs()).map((job) => ({
       url: `${SITE_URL}/carrieres/${job.slug}`,
       lastModified,
       priority: 0.4,

@@ -2,17 +2,16 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import CareersBanner from "@/components/careers/careers-banner";
 import JobDetail from "@/components/careers/job-detail";
-import { getJob, jobs } from "@/content/jobs";
+import NewsNotice from "@/components/news/news-notice";
+import { getJob } from "@/lib/jobs-api";
 
 type Props = { params: Promise<{ slug: string }> };
 
-export function generateStaticParams() {
-  return jobs.map((j) => ({ slug: j.slug }));
-}
-
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const job = getJob((await params).slug);
-  if (!job) return { title: "Offre introuvable" };
+  const result = await getJob((await params).slug);
+  if (result.kind === "introuvable") return { title: "Offre introuvable" };
+  if (result.kind === "echec") return { title: "Offre d’emploi" };
+  const { job } = result;
   const title = `${job.title} — Offre d’emploi`;
   const description =
     job.missions?.[0] ?? `Offre d’emploi « ${job.title} » (${job.category}) chez Fune Info Africa.`;
@@ -23,16 +22,28 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function Page({ params }: Props) {
-  const job = getJob((await params).slug);
-  if (!job) notFound();
+  const result = await getJob((await params).slug);
+  if (result.kind === "introuvable") notFound();
+  if (result.kind === "echec") {
+    return (
+      <>
+        <CareersBanner />
+        <div className="container-narrow py-fi-40">
+          <NewsNotice failure={result.failure} subject="Offres" />
+        </div>
+      </>
+    );
+  }
+  const { job } = result;
 
-  // Pas de datePosted / validThrough : aucune date n'est connue (ne pas en inventer).
+  // Pas de datePosted : l'API ne la publie pas (ne pas en inventer).
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "JobPosting",
     title: job.title,
     description: job.missions?.length ? job.missions.join(" ; ") : job.title,
     occupationalCategory: job.category,
+    validThrough: `${job.deadline}T23:59:59+00:00`,
     hiringOrganization: { "@type": "Organization", name: "Fune Info Africa" },
   };
 

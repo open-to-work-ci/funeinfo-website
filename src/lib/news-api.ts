@@ -7,6 +7,7 @@ import { headers } from "next/headers";
 import { connection } from "next/server";
 import { cache } from "react";
 import type { NewsArticle, NewsSummary } from "./news";
+import { siteApiUrl } from "./site-api";
 import { visitorHeaders } from "./visitor-ip";
 
 const TIMEOUT_MS = 5000;
@@ -24,12 +25,7 @@ export type ArticleResult =
   | { kind: "introuvable" }
   | { kind: "echec"; failure: Failure };
 
-/** `API_URL` inclut le préfixe `/api` (ex. `http://127.0.0.1:3001/api`). Lue à l'exécution. */
-export function publicApiUrl(path: string): string {
-  const base = process.env.API_URL?.replace(/\/+$/, "");
-  if (!base) throw new Error("API_URL n’est pas définie");
-  return `${base}/public/site/actualites${path}`;
-}
+export const publicApiUrl = (path: string) => siteApiUrl(`/actualites${path}`);
 
 async function get(path: string): Promise<{ status: number; body: unknown }> {
   const forwarded = visitorHeaders(await headers());
