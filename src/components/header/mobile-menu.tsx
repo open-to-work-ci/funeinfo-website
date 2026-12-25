@@ -3,7 +3,8 @@
 import { navItems } from "@/content/nav";
 import clsx from "clsx";
 import { ChevronRight } from "lucide-react";
-import { AnimatePresence, motion, useReducedMotion, type Variants } from "motion/react";
+import { AnimatePresence, motion, type Variants } from "motion/react";
+import { useReducedMotion } from "@/components/ui/use-reduced-motion";
 import Link from "next/link";
 import { EternityLink, FiatIftaLink } from "./external-links";
 import MobileSubMenu from "./mobile-sub-menu";

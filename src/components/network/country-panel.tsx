@@ -1,6 +1,7 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion, type Variants } from "motion/react";
+import { AnimatePresence, motion, type Variants } from "motion/react";
+import { useReducedMotion } from "@/components/ui/use-reduced-motion";
 import { countries, DEFAULT_COUNTRY_ID, type Country } from "@/content/countries";
 import CountryInfo from "./country-info";
 import CountryMosaicImage, { MosaicGhost } from "./country-mosaic";

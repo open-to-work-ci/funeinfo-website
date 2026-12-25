@@ -1,7 +1,8 @@
 /** Apparition au scroll. Usage : `<Reveal delay={0.1}>…</Reveal>` (désactivé si prefers-reduced-motion). */
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+import { useReducedMotion } from "@/components/ui/use-reduced-motion";
 import type { ReactNode } from "react";
 
 type RevealProps = {

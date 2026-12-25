@@ -3,7 +3,7 @@
 import { countries } from "@/content/countries";
 import { heroCountries, heroIntro } from "@/content/home";
 import clsx from "clsx";
-import { useReducedMotion } from "motion/react";
+import { useReducedMotion } from "@/components/ui/use-reduced-motion";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import HeroControls from "./hero-controls";
 import HeroCountryCard from "./hero-country-card";

@@ -1,6 +1,7 @@
 "use client";
 
-import { animate, useInView, useReducedMotion } from "motion/react";
+import { animate, useInView } from "motion/react";
+import { useReducedMotion } from "@/components/ui/use-reduced-motion";
 import { useEffect, useRef, useState } from "react";
 
 /**
@@ -41,7 +42,7 @@ export default function CountUp({
 
   return (
     <span ref={ref}>
-      <span aria-hidden="true">{format(current)}</span>
+      <span aria-hidden="true">{format(reduce ? value : current)}</span>
       <span className="sr-only">{format(value)}</span>
     </span>
   );
