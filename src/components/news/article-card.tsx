@@ -23,6 +23,7 @@ export default function ArticleCard({ item }: { item: NewsSummary }) {
         <h3 className="mt-5 line-clamp-3 wrap-anywhere font-sans text-small font-bold uppercase leading-[1.35] tracking-[0.02em] text-brand md:text-label">
           <Link
             href={newsHref(item.slug)}
+            prefetch={false}
             className="after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-brand focus-visible:after:ring-offset-2"
           >
             {item.titre}

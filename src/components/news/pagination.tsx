@@ -16,7 +16,7 @@ export default function Pagination({ page, totalPages }: { page: number; totalPa
   const pages = [...new Set([1, page - 1, page, page + 1, totalPages])].filter((p) => p >= 1 && p <= totalPages);
   const step = (target: number, label: string, enabled: boolean) =>
     enabled ? (
-      <Link href={pageHref(target)} className={clsx(item, link)}>{label}</Link>
+      <Link href={pageHref(target)} prefetch={false} className={clsx(item, link)}>{label}</Link>
     ) : (
       <span aria-disabled="true" className={clsx(item, off)}>{label}</span>
     );
@@ -29,7 +29,7 @@ export default function Pagination({ page, totalPages }: { page: number; totalPa
           {p === page ? (
             <span aria-current="page" className={clsx(item, "border-brand bg-brand text-surface")}>{p}</span>
           ) : (
-            <Link href={pageHref(p)} className={clsx(item, link)} aria-label={`Page ${p}`}>{p}</Link>
+            <Link href={pageHref(p)} prefetch={false} className={clsx(item, link)} aria-label={`Page ${p}`}>{p}</Link>
           )}
         </span>
       ))}

@@ -14,6 +14,7 @@ export default function FeaturedArticle({ item }: { item: NewsSummary }) {
         <h3 className="line-clamp-3 min-w-0 wrap-anywhere font-sans text-section font-bold uppercase leading-[1.15] text-navy">
           <Link
             href={newsHref(item.slug)}
+            prefetch={false}
             className="after:absolute after:inset-0 after:z-10 focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-brand"
           >
             {item.titre}
