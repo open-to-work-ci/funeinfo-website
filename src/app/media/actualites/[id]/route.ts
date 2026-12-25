@@ -13,6 +13,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
   try {
     const res = await fetch(publicApiUrl(`/images/${id}`), {
       cache: "no-store",
+      redirect: "error",
       headers: visitorHeaders(request.headers),
       signal: AbortSignal.timeout(TIMEOUT_MS),
     });

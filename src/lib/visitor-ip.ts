@@ -21,10 +21,25 @@ export function visitorIp(incoming: Headers): string | null {
 }
 
 /**
- * Lectures publiques : l'API n'y accepte que `X-Forwarded-For`, et ne le croit que si le site
- * est lui-même un de ses proxys de confiance (appel direct, sans autre proxy entre les deux).
+ * En-têtes qui font compter la limite de débit de l'API par visiteur : le secret partagé et son
+ * adresse, ensemble ou pas du tout. Serveur seulement ; à n'envoyer qu'à `API_URL`, sans suivre
+ * de redirection.
+ */
+export function siteHeaders(incoming: Headers): Record<string, string> {
+  const secret = process.env.SITE_API_SECRET;
+  const ip = visitorIp(incoming);
+  return secret && ip ? { "X-Site-Secret": secret, "X-Visitor-IP": ip } : {};
+}
+
+/**
+ * Lectures faites pour un visiteur (actualités, images, offres). `X-Forwarded-For` reste le repli
+ * sans secret : l'API ne le croit que si le site est lui-même un de ses proxys de confiance.
+ *
+ * Les pays et chiffres clés ne passent pas par ici : leur réponse est mise en cache pour tous les
+ * visiteurs (voir `site-content.ts`), un en-tête par visiteur la découperait et rendrait chaque
+ * page dynamique.
  */
 export function visitorHeaders(incoming: Headers): Record<string, string> {
   const ip = visitorIp(incoming);
-  return ip ? { "X-Forwarded-For": ip } : {};
+  return { ...(ip && { "X-Forwarded-For": ip }), ...siteHeaders(incoming) };
 }

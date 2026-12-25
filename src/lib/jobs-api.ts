@@ -37,6 +37,7 @@ async function get(path: string): Promise<{ status: number; body: unknown }> {
   try {
     const res = await fetch(siteApiUrl(`/offres${path}`), {
       cache: "no-store",
+      redirect: "error",
       headers: forwarded,
       signal: AbortSignal.timeout(TIMEOUT_MS),
     });

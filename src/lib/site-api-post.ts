@@ -4,15 +4,9 @@
  */
 import { headers } from "next/headers";
 import { siteApiUrl } from "./site-api";
-import { visitorIp } from "./visitor-ip";
+import { siteHeaders } from "./visitor-ip";
 
 const TIMEOUT_MS = 10_000;
-
-async function senderHeaders(): Promise<Record<string, string>> {
-  const secret = process.env.SITE_API_SECRET;
-  const ip = visitorIp(await headers());
-  return secret && ip ? { "X-Site-Secret": secret, "X-Visitor-IP": ip } : {};
-}
 
 /** `null` : rien n'est parti ou aucune réponse reçue. Ne journalise jamais le contenu envoyé. */
 export async function postToSiteApi(
@@ -26,7 +20,7 @@ export async function postToSiteApi(
       body,
       cache: "no-store",
       redirect: "error",
-      headers: { ...(contentType && { "Content-Type": contentType }), ...(await senderHeaders()) },
+      headers: { ...(contentType && { "Content-Type": contentType }), ...siteHeaders(await headers()) },
       signal: AbortSignal.timeout(timeoutMs),
     });
     if (!res.ok) console.error(`[envoi] API ${res.status} sur "${path}"`);
