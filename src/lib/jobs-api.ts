@@ -3,13 +3,11 @@
  * visites : une offre publiée, retirée ou expirée l'est aussitôt sur le site (l'API calcule
  * l'expiration). `cache` de React évite seulement les appels en double d'un même rendu.
  */
-import { headers } from "next/headers";
 import { connection } from "next/server";
 import { cache } from "react";
 import type { Job, JobSummary } from "@/content/types";
 import type { Failure } from "./news-api";
 import { siteApiUrl } from "./site-api";
-import { visitorHeaders } from "./visitor-ip";
 
 const TIMEOUT_MS = 5000;
 const SLUG = /^[a-z0-9-]{1,200}$/;
@@ -33,12 +31,10 @@ export type JobResult =
   | { kind: "echec"; failure: Failure };
 
 async function get(path: string): Promise<{ status: number; body: unknown }> {
-  const forwarded = visitorHeaders(await headers());
   try {
     const res = await fetch(siteApiUrl(`/offres${path}`), {
       cache: "no-store",
       redirect: "error",
-      headers: forwarded,
       signal: AbortSignal.timeout(TIMEOUT_MS),
     });
     if (!res.ok) {

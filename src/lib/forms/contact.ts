@@ -1,5 +1,3 @@
-"use server";
-
 import { isValidEmail } from "@/lib/email";
 import {
   CONTACT_LIMITS,

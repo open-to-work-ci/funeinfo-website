@@ -1,32 +1,30 @@
 /**
- * Envoi d'un formulaire à l'API, depuis le serveur du site uniquement. Le secret partagé ne va
- * jamais au navigateur ; il permet à l'API de compter sa limite de débit par visiteur.
+ * Envoi d'un formulaire à l'API, directement depuis le navigateur et sans cookies. L'API doit
+ * autoriser l'origine du site (CORS), y compris sur ses refus, et compte sa limite de débit
+ * d'après l'adresse du visiteur.
  */
-import { headers } from "next/headers";
-import { siteApiUrl } from "./site-api";
-import { siteHeaders } from "./visitor-ip";
-
 const TIMEOUT_MS = 10_000;
 
-/** `null` : rien n'est parti ou aucune réponse reçue. Ne journalise jamais le contenu envoyé. */
+/** `null` : API non configurée, ou aucune réponse lisible (réseau, CORS, délai dépassé). */
 export async function postToSiteApi(
   path: string,
   body: BodyInit,
   { contentType, timeoutMs = TIMEOUT_MS }: { contentType?: string; timeoutMs?: number } = {},
 ): Promise<Response | null> {
+  // Écrite en toutes lettres : Next la remplace par sa valeur à la construction du site.
+  const base = process.env.NEXT_PUBLIC_API_URL?.replace(/\/+$/, "");
+  if (!base) return null;
   try {
-    const res = await fetch(siteApiUrl(path), {
+    return await fetch(`${base}/public/site${path}`, {
       method: "POST",
       body,
+      credentials: "omit",
       cache: "no-store",
       redirect: "error",
-      headers: { ...(contentType && { "Content-Type": contentType }), ...siteHeaders(await headers()) },
+      headers: contentType ? { "Content-Type": contentType } : undefined,
       signal: AbortSignal.timeout(timeoutMs),
     });
-    if (!res.ok) console.error(`[envoi] API ${res.status} sur "${path}"`);
-    return res;
-  } catch (error) {
-    console.error(`[envoi] API injoignable sur "${path}" :`, error instanceof Error ? error.message : error);
+  } catch {
     return null;
   }
 }

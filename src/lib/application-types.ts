@@ -1,7 +1,4 @@
-/**
- * Taille maximale du CV. L'API accepte 5 Mo, mais un hébergement serverless (Vercel) refuse les
- * requêtes au-delà de 4,5 Mo : 4 Mo laisse la place aux autres champs.
- */
+/** Taille maximale du CV proposée par le site (l'API accepte 5 Mo). */
 export const CV_MAX_BYTES = 4 * 1024 * 1024;
 
 export type ApplicationField = "name" | "email" | "phone" | "message" | "cv" | "consent";

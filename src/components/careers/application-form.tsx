@@ -2,28 +2,14 @@
 
 import { startTransition, useActionState, type FormEvent, type InputHTMLAttributes } from "react";
 import Link from "next/link";
-import { sendApplication } from "@/app/actions/application";
 import Button from "@/components/ui/button";
 import { HR_EMAIL, SPONTANEOUS_PATH } from "@/content/jobs";
-import { checkApplication } from "@/lib/application-check";
 import {
   APPLICATION_INITIAL_STATE,
   APPLICATION_LIMITS,
-  APPLICATION_MESSAGES,
   type ApplicationField,
-  type ApplicationState,
 } from "@/lib/application-types";
-
-/** Vérifie dans le navigateur (évite d'envoyer un fichier refusé), puis Server Action. */
-async function submit(prev: ApplicationState, formData: FormData): Promise<ApplicationState> {
-  const errors = checkApplication(formData);
-  if (Object.keys(errors).length > 0) return { status: "error", message: "", errors };
-  try {
-    return await sendApplication(prev, formData);
-  } catch {
-    return { status: "error", message: APPLICATION_MESSAGES.unavailable, errors: {} };
-  }
-}
+import { sendApplication } from "@/lib/forms/application";
 
 const control =
   "mt-1 w-full rounded-md border border-line-strong bg-surface px-4 py-3 font-inter text-body text-ink " +
@@ -40,7 +26,7 @@ function ErrorText({ id, error }: { id: string; error?: string }) {
 
 /** Candidature avec CV. `offer` : slug de l'offre visée ; absent : candidature spontanée. */
 export default function ApplicationForm({ offer }: { offer?: string }) {
-  const [state, action, pending] = useActionState(submit, APPLICATION_INITIAL_STATE);
+  const [state, action, pending] = useActionState(sendApplication, APPLICATION_INITIAL_STATE);
   const { errors } = state;
 
   // Envoi manuel : le formulaire n'est pas réinitialisé, la saisie et le fichier choisi restent après un échec.

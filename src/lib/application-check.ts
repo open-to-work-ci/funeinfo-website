@@ -7,7 +7,7 @@ import {
 } from "./application-types";
 import { isValidEmail } from "./email";
 
-/** Contrôles partagés navigateur / serveur. Le contenu du PDF, lui, est vérifié par l'API. */
+/** Contrôles faits avant l'envoi ; l'API revérifie tout, contenu du PDF compris. */
 export function checkApplication(formData: FormData): ApplicationState["errors"] {
   const get = (k: string) => String(formData.get(k) ?? "").trim();
   const errors: ApplicationState["errors"] = {};

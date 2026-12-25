@@ -1,11 +1,9 @@
-"use server";
-
 import { checkApplication } from "@/lib/application-check";
 import { APPLICATION_MESSAGES as M, type ApplicationField, type ApplicationState } from "@/lib/application-types";
 import { postToSiteApi } from "@/lib/site-api-post";
 
-/** Un CV de plusieurs mégaoctets peut être long à relayer. */
-const UPLOAD_TIMEOUT_MS = 30_000;
+/** Un CV de plusieurs mégaoctets peut être long à envoyer sur un réseau mobile lent. */
+const UPLOAD_TIMEOUT_MS = 120_000;
 
 /** Noms de champs de l'API → noms du formulaire. */
 const FIELDS: Record<string, ApplicationField> = {

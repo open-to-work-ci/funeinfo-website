@@ -3,12 +3,10 @@
  * visites : publication et dépublication sont visibles immédiatement. `cache` de React évite
  * seulement les appels en double au cours d'un même rendu.
  */
-import { headers } from "next/headers";
 import { connection } from "next/server";
 import { cache } from "react";
 import type { NewsArticle, NewsSummary } from "./news";
 import { siteApiUrl } from "./site-api";
-import { visitorHeaders } from "./visitor-ip";
 
 const TIMEOUT_MS = 5000;
 const SLUG = /^[a-z0-9-]{1,120}$/;
@@ -28,12 +26,10 @@ export type ArticleResult =
 export const publicApiUrl = (path: string) => siteApiUrl(`/actualites${path}`);
 
 async function get(path: string): Promise<{ status: number; body: unknown }> {
-  const forwarded = visitorHeaders(await headers());
   try {
     const res = await fetch(publicApiUrl(path), {
       cache: "no-store",
       redirect: "error",
-      headers: forwarded,
       signal: AbortSignal.timeout(TIMEOUT_MS),
     });
     if (!res.ok) {

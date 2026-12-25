@@ -7,8 +7,7 @@ import { newsImageSrc } from "@/lib/news";
 
 /**
  * Image d'une actualité, dans un parent `relative` à proportions fixes. Absente : un fond neutre
- * garde la place. `unoptimized` : l'optimiseur de Next garderait en cache une image dépubliée et
- * appellerait l'API sans l'adresse du visiteur.
+ * garde la place. `unoptimized` : l'optimiseur de Next garderait en cache une image dépubliée.
  */
 export default function NewsImage({ id, alt, ...props }: { id: string } & Omit<ImageProps, "src" | "fill">) {
   const [failed, setFailed] = useState(false);

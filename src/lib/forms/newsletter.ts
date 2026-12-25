@@ -1,5 +1,3 @@
-"use server";
-
 import { isValidEmail } from "@/lib/email";
 import { NEWSLETTER_MESSAGES, type NewsletterState } from "@/lib/newsletter-types";
 import { postToSiteApi } from "@/lib/site-api-post";

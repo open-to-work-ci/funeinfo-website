@@ -3,34 +3,14 @@
 import { startTransition, useActionState, useEffect, useRef, type FormEvent, type ReactNode } from "react";
 import Link from "next/link";
 import { ChevronDown, Mail, MessageSquare, Send, User } from "lucide-react";
-import { sendContactMessage } from "@/app/actions/contact";
 import Button from "@/components/ui/button";
-import { isValidEmail } from "@/lib/email";
 import {
   CONTACT_INITIAL_STATE,
   CONTACT_LIMITS,
-  CONTACT_MESSAGES,
   CONTACT_SUBJECTS,
   type ContactState,
 } from "@/lib/contact-types";
-
-/** Validation côté client, puis Server Action (qui revalide côté serveur). */
-async function submit(prev: ContactState, formData: FormData): Promise<ContactState> {
-  const get = (k: string) => String(formData.get(k) ?? "").trim();
-  const values = { name: get("name"), email: get("email"), subject: get("subject"), message: get("message") };
-  const errors: ContactState["errors"] = {};
-  if (!values.name) errors.name = CONTACT_MESSAGES.name;
-  if (!isValidEmail(values.email)) errors.email = CONTACT_MESSAGES.email;
-  if (!values.subject) errors.subject = CONTACT_MESSAGES.subject;
-  if (values.message.length < 10) errors.message = CONTACT_MESSAGES.message;
-  if (formData.get("consent") !== "on") errors.consent = CONTACT_MESSAGES.consent;
-  if (Object.keys(errors).length > 0) return { status: "error", message: "", errors, values };
-  try {
-    return await sendContactMessage(prev, formData);
-  } catch {
-    return { status: "error", message: CONTACT_MESSAGES.unavailable, errors: {}, values };
-  }
-}
+import { sendContactMessage } from "@/lib/forms/contact";
 
 const control =
   "w-full rounded-md border border-line-strong bg-surface py-3.5 pl-12 pr-4 font-inter text-body text-ink placeholder:text-ink-secondary " +
@@ -69,7 +49,7 @@ function Field({
 
 /** Formulaire de contact : nom, e-mail, sujet, message, consentement + envoi. `country` = pays affiché (champ caché). */
 export default function ContactForm({ country }: { country: string }) {
-  const [state, action, pending] = useActionState(submit, CONTACT_INITIAL_STATE);
+  const [state, action, pending] = useActionState(sendContactMessage, CONTACT_INITIAL_STATE);
   const { errors, values } = state;
   const form = useRef<HTMLFormElement>(null);
   useEffect(() => {
