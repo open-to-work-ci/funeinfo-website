@@ -38,6 +38,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: "/groupe", priority: 0.8 },
     { path: "/expertises", priority: 0.8 },
     { path: "/carrieres", priority: 0.6 },
+    { path: "/carrieres/candidature-spontanee", priority: 0.4 },
     { path: "/contact", priority: 0.6 },
     { path: "/actualites", priority: 0.6 },
   ];

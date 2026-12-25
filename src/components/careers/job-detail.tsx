@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Button from "@/components/ui/button";
+import ApplicationForm from "./application-form";
 import { Stagger, StaggerItem } from "@/components/ui/motion";
-import { HR_EMAIL, mailtoHr } from "@/content/jobs";
 import type { Job } from "@/content/types";
 import { formatNewsDate } from "@/lib/news";
 import JobSection, { BulletList } from "./job-section";
@@ -57,20 +57,29 @@ export default function JobDetail({ job }: { job: Job }) {
       {!hasContent && (
         <StaggerItem>
           <p className="max-w-[75ch] font-poppins text-job-body text-black">
-            Le détail de cette offre sera bientôt disponible. Pour postuler, écrivez-nous à {HR_EMAIL}.
+            Le détail de cette offre sera bientôt disponible. Vous pouvez déjà postuler ci-dessous.
           </p>
         </StaggerItem>
       )}
 
       {/* TODO: bouton « Postuler » et lien retour non maquettés (proposition de l'issue), à valider. */}
       <StaggerItem className="mt-fi-24 flex flex-wrap items-center gap-x-fi-24 gap-y-fi-16">
-        <Button href={mailtoHr(`Candidature : ${job.title}`)}>Postuler</Button>
+        <Button href="#postuler">Postuler</Button>
         <Link
           href="/carrieres"
           className="font-sans text-small font-bold text-brand hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2"
         >
           ← Toutes les offres
         </Link>
+      </StaggerItem>
+
+      <StaggerItem className="mt-fi-40">
+        <section id="postuler" aria-labelledby="postuler-title" className="scroll-mt-32">
+          <h2 id="postuler-title" className="mb-fi-16 font-sans text-news-title font-bold text-navy">
+            Postuler à cette offre
+          </h2>
+          <ApplicationForm offer={job.slug} />
+        </section>
       </StaggerItem>
     </Stagger>
   );

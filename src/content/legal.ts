@@ -21,6 +21,17 @@ export type LegalDraft = { title: string; paragraphs: string[] };
 const RIGHTS =
   "Vous pouvez à tout moment demander l’accès à vos données, leur correction ou leur suppression, et retirer votre consentement, en écrivant à : [adresse à fournir par le client].";
 
+const APPLICATION_DRAFT: LegalDraft = {
+  title: "Candidatures",
+  paragraphs: [
+    "Lorsque vous postulez à une offre ou envoyez une candidature spontanée, nous recueillons votre nom, votre adresse e-mail, votre numéro de téléphone, votre CV et, si vous le souhaitez, un message.",
+    "Ces informations servent uniquement à étudier votre candidature et à vous recontacter. Le traitement repose sur votre consentement.",
+    "Seules les personnes chargées du recrutement au sein du groupe y ont accès. Un accusé de réception vous est envoyé par e-mail, au moyen d’un prestataire d’envoi (Resend) établi hors de Côte d’Ivoire.",
+    "Vos informations et votre CV sont supprimés automatiquement 12 mois après leur dépôt.",
+    RIGHTS,
+  ],
+};
+
 const CONTACT_DRAFT: LegalDraft = {
   title: "Messages de contact",
   paragraphs: [
@@ -55,6 +66,7 @@ export const LEGAL_PAGES = {
   privacy: {
     title: "Politique de confidentialité",
     drafts: [
+      APPLICATION_DRAFT,
       CONTACT_DRAFT,
     ],
     topics: [
