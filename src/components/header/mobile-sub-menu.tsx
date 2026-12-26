@@ -2,7 +2,8 @@
 
 import type { NavItem } from "@/content/nav";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+import { useReducedMotion } from "@/components/ui/use-reduced-motion";
 import Image from "next/image";
 import Link from "next/link";
 

@@ -1,9 +1,9 @@
 "use client";
 
-import { countries } from "@/content/countries";
+import { useCountries } from "@/components/countries-provider";
 import { heroCountries, heroIntro } from "@/content/home";
 import clsx from "clsx";
-import { useReducedMotion } from "motion/react";
+import { useReducedMotion } from "@/components/ui/use-reduced-motion";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import HeroControls from "./hero-controls";
 import HeroCountryCard from "./hero-country-card";
@@ -12,12 +12,8 @@ import HeroCountrySlide from "./hero-country-slide";
 import HeroGuideLine from "./hero-guide-line";
 import HeroIntroSlide from "./hero-intro-slide";
 
-/** Slides pays : données de `countries.ts` + habillage (ville, couleur) de `home.ts`. */
-const slides = heroCountries.flatMap((s) => {
-  const country = countries.find((c) => c.id === s.countryId);
-  return country ? [{ ...s, country }] : [];
-});
-const total = slides.length + 1;
+/** Une slide d'accroche, puis une par pays de `home.ts`. */
+const total = heroCountries.length + 1;
 
 /** Tenue d'une slide et durée de la transition (ralentie à la demande du client : 0,9 s). */
 const HOLD_MS = 3500;
@@ -39,6 +35,12 @@ const isEditable = (el: EventTarget | null) =>
  * photo + infos en haut, panneau en bas, carte à cheval sur la jonction.
  */
 export default function HeroSlider({ map }: { map: ReactNode }) {
+  // Coordonnées lues par le serveur, habillage (ville, photo) de `home.ts`.
+  const countries = useCountries();
+  const slides = heroCountries.flatMap((s) => {
+    const country = countries.find((c) => c.id === s.countryId);
+    return country ? [{ ...s, country }] : [];
+  });
   const [active, setActive] = useState(0);
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);

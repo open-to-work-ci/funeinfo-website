@@ -3,7 +3,8 @@
 import { Suspense, useRef, type KeyboardEvent } from "react";
 import { MotionConfig } from "motion/react";
 import { useSearchParams } from "next/navigation";
-import { countries, DEFAULT_COUNTRY_ID } from "@/content/countries";
+import { useCountries } from "@/components/countries-provider";
+import { DEFAULT_COUNTRY_ID } from "@/content/countries";
 import CountryPanel from "./country-panel";
 import CountryTab from "./country-tab";
 
@@ -11,7 +12,7 @@ import CountryTab from "./country-tab";
  * Onglets pays (WAI-ARIA Tabs) synchronisés avec l'URL : `/groupe?pays=congo`.
  * Flèches ←/→, Home/End ; Côte d'Ivoire par défaut. Animations : indicateur partagé,
  * panneau en fondu/glissement, galerie en cascade (désactivées en reduced-motion).
- * Usage : `<NetworkTabs />` (lit le tableau `countries` de `@/content/countries`).
+ * Usage : `<NetworkTabs />` (pays fournis par `CountriesProvider`).
  */
 export default function NetworkTabs() {
   // useSearchParams impose une frontière Suspense ; le fallback rend l'onglet par défaut.
@@ -23,12 +24,14 @@ export default function NetworkTabs() {
 }
 
 function FromUrl() {
+  const countries = useCountries();
   const param = useSearchParams().get("pays");
   const activeId = countries.some((c) => c.id === param) ? param! : DEFAULT_COUNTRY_ID;
   return <Tabs activeId={activeId} />;
 }
 
 function Tabs({ activeId }: { activeId: string }) {
+  const countries = useCountries();
   const refs = useRef<Record<string, HTMLButtonElement | null>>({});
   const active = countries.find((c) => c.id === activeId) ?? countries[0];
 

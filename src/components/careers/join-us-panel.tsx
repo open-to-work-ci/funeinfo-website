@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+import { useReducedMotion } from "@/components/ui/use-reduced-motion";
 
 /**
  * Fond violet du bloc « Rejoignez-nous » : se déploie en scaleX depuis la gauche
@@ -16,7 +17,7 @@ export default function JoinUsPanel({ className }: { className?: string }) {
       initial={reduce ? false : { scaleX: 0 }}
       whileInView={{ scaleX: 1 }}
       viewport={{ once: true, amount: 0.3 }}
-      transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+      transition={reduce ? { duration: 0 } : { duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
     />
   );
 }

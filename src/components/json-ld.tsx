@@ -1,4 +1,4 @@
-import { countries } from "@/content/countries";
+import { getCountries } from "@/lib/site-content";
 import { FOOTER, SOCIAL_LINKS } from "@/content/footer";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 
@@ -13,7 +13,8 @@ const toTel = (phone: string) => phone.replace(/[^\d+]/g, "");
  * - TODO(client) : e-mail de contact à confirmer, horaires, numéro
  *   d'enregistrement, URL des réseaux sociaux.
  */
-export default function JsonLd() {
+export default async function JsonLd() {
+  const countries = await getCountries();
   const sameAs = SOCIAL_LINKS.map((s) => s.href).filter((href) => new URL(href).pathname.length > 1);
   const hq = countries[0];
 

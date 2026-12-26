@@ -1,7 +1,8 @@
 "use client";
 
 import clsx from "clsx";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+import { useReducedMotion } from "@/components/ui/use-reduced-motion";
 
 /**
  * Bloc magenta qui dépasse derrière une bannière (maquette : ≈ 95 % de la largeur,

@@ -1,9 +1,11 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion, type Variants } from "motion/react";
-import { countries, DEFAULT_COUNTRY_ID, type Country } from "@/content/countries";
+import { AnimatePresence, motion, type Variants } from "motion/react";
+import { useReducedMotion } from "@/components/ui/use-reduced-motion";
+import { DEFAULT_COUNTRY_ID, type Country } from "@/content/countries";
 import CountryInfo from "./country-info";
 import CountryMosaicImage, { MosaicGhost } from "./country-mosaic";
+import { useCountries } from "@/components/countries-provider";
 
 /**
  * Panneau d'un pays (role="tabpanel") : infos + galerie. Au changement d'onglet,
@@ -24,6 +26,7 @@ const panel: Variants = {
 };
 
 export default function CountryPanel({ country }: { country: Country }) {
+  const countries = useCountries();
   const reduce = useReducedMotion();
   return (
     <div className="mt-fi-24 grid">

@@ -1,31 +1,13 @@
 "use client";
 
 import { useActionState } from "react";
-import { subscribeToNewsletter } from "@/app/actions/newsletter";
 import Button from "@/components/ui/button";
 import { FOOTER } from "@/content/footer";
-import { isValidEmail } from "@/lib/email";
-import {
-  NEWSLETTER_INITIAL_STATE,
-  NEWSLETTER_MESSAGES,
-  type NewsletterState,
-} from "@/lib/newsletter-types";
-
-/** Validation côté client, puis délégation à la Server Action (qui revalide côté serveur). */
-async function submit(prev: NewsletterState, formData: FormData): Promise<NewsletterState> {
-  const email = String(formData.get("email") ?? "").trim();
-  if (!isValidEmail(email)) {
-    return { status: "error", message: NEWSLETTER_MESSAGES.invalid, email };
-  }
-  try {
-    return await subscribeToNewsletter(prev, formData);
-  } catch {
-    return { status: "error", message: NEWSLETTER_MESSAGES.unavailable, email };
-  }
-}
+import { subscribeToNewsletter } from "@/lib/forms/newsletter";
+import { NEWSLETTER_INITIAL_STATE } from "@/lib/newsletter-types";
 
 export default function NewsletterForm() {
-  const [state, action, pending] = useActionState(submit, NEWSLETTER_INITIAL_STATE);
+  const [state, action, pending] = useActionState(subscribeToNewsletter, NEWSLETTER_INITIAL_STATE);
   const { newsletter } = FOOTER;
   const invalid = state.status === "error";
 

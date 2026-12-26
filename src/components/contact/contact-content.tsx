@@ -5,7 +5,8 @@ import Image from "next/image";
 import { ExternalLink, Mail, MapPin, Phone } from "lucide-react";
 import { MotionConfig } from "motion/react";
 import CountryTab from "@/components/network/country-tab";
-import { countries, DEFAULT_COUNTRY_ID } from "@/content/countries";
+import { useCountries } from "@/components/countries-provider";
+import { DEFAULT_COUNTRY_ID } from "@/content/countries";
 import { CONTACT_MAP, mapEmbedUrl, mapOpenUrl } from "@/content/contact";
 import ContactForm from "./contact-form";
 
@@ -22,6 +23,7 @@ const accent = "mb-4 block h-1 w-12 rounded-pill bg-brand";
  * Photo du siège (fournie par le client) identique pour tous les pays, comme la maquette.
  */
 export default function ContactContent() {
+  const countries = useCountries();
   const [activeId, setActiveId] = useState(DEFAULT_COUNTRY_ID);
   const refs = useRef<Record<string, HTMLButtonElement | null>>({});
   const active = countries.find((c) => c.id === activeId) ?? countries[0];

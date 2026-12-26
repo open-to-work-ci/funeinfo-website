@@ -7,7 +7,8 @@
  * (statique en prefers-reduced-motion). Contenu issu de `src/content/nav.ts`.
  */
 import type { MegaMenu } from "@/content/nav";
-import { motion, useReducedMotion, type Variants } from "motion/react";
+import { motion, type Variants } from "motion/react";
+import { useReducedMotion } from "@/components/ui/use-reduced-motion";
 import Image from "next/image";
 import Link from "next/link";
 
