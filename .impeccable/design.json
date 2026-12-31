@@ -1,0 +1,379 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-31T10:55:30.920960+00:00",
+  "title": "Design System: Fune Info Africa",
+  "extensions": {
+    "colorMeta": {
+      "brand": {
+        "role": "brand",
+        "displayName": "brand",
+        "canonical": "#bb2282",
+        "tonalRamp": [
+          "#2d1022",
+          "#531d3f",
+          "#8a1960",
+          "#be2384",
+          "#dc41a3",
+          "#e675bc",
+          "#efa9d5",
+          "#f7e8f2"
+        ]
+      },
+      "brand-deep": {
+        "role": "brand-deep",
+        "displayName": "brand-deep",
+        "canonical": "#8e165f",
+        "tonalRamp": [
+          "#2e0f22",
+          "#551b3e",
+          "#8d165f",
+          "#c21e82",
+          "#e13da1",
+          "#e972ba",
+          "#f1a7d4",
+          "#f8e8f1"
+        ]
+      },
+      "brand-soft": {
+        "role": "brand-soft",
+        "displayName": "brand-soft",
+        "canonical": "#c075ae",
+        "tonalRamp": [
+          "#271723",
+          "#472940",
+          "#703361",
+          "#9a4686",
+          "#b965a5",
+          "#cc8fbd",
+          "#dfb9d6",
+          "#f4ecf2"
+        ]
+      },
+      "plum": {
+        "role": "plum",
+        "displayName": "plum",
+        "canonical": "#8a1e80",
+        "tonalRamp": [
+          "#2c112a",
+          "#511f4d",
+          "#861d7c",
+          "#b828ab",
+          "#d747ca",
+          "#e279d8",
+          "#edabe7",
+          "#f7e9f5"
+        ]
+      },
+      "join": {
+        "role": "join",
+        "displayName": "join",
+        "canonical": "#652681",
+        "tonalRamp": [
+          "#23132a",
+          "#40234d",
+          "#63257e",
+          "#8833ad",
+          "#a652cc",
+          "#bf81da",
+          "#d7b0e8",
+          "#f2eaf6"
+        ]
+      },
+      "news": {
+        "role": "news",
+        "displayName": "news",
+        "canonical": "#efddeb",
+        "tonalRamp": [
+          "#261723",
+          "#462a40",
+          "#6f3462",
+          "#994887",
+          "#b766a5",
+          "#cb90be",
+          "#debad6",
+          "#f4ecf2"
+        ]
+      },
+      "navy": {
+        "role": "navy",
+        "displayName": "navy",
+        "canonical": "#071e2e",
+        "tonalRamp": [
+          "#0f212e",
+          "#1b3d55",
+          "#165c8e",
+          "#1e7fc3",
+          "#3c9ee1",
+          "#71b8e9",
+          "#a6d3f2",
+          "#e8f1f8"
+        ]
+      },
+      "navy-alt": {
+        "role": "navy-alt",
+        "displayName": "navy-alt",
+        "canonical": "#0b273a",
+        "tonalRamp": [
+          "#10212d",
+          "#1d3d53",
+          "#1a5c89",
+          "#247fbd",
+          "#429ddb",
+          "#76b8e5",
+          "#a9d3ef",
+          "#e8f1f7"
+        ]
+      },
+      "ink": {
+        "role": "ink",
+        "displayName": "ink",
+        "canonical": "#0f1415",
+        "tonalRamp": [
+          "#1b2122",
+          "#323c3f",
+          "#445b5f",
+          "#5d7d83",
+          "#7c9ba2",
+          "#a0b6bb",
+          "#c4d2d4",
+          "#eef1f1"
+        ]
+      },
+      "ink-secondary": {
+        "role": "ink-secondary",
+        "displayName": "ink-secondary",
+        "canonical": "#3e4e5a",
+        "tonalRamp": [
+          "#1b1f23",
+          "#31393f",
+          "#435461",
+          "#5c7385",
+          "#7a92a3",
+          "#9eb0bc",
+          "#c3cdd5",
+          "#eef0f2"
+        ]
+      },
+      "ink-muted": {
+        "role": "ink-muted",
+        "displayName": "ink-muted",
+        "canonical": "#667080",
+        "tonalRamp": [
+          "#1c1e21",
+          "#34373d",
+          "#484f5b",
+          "#646d7d",
+          "#828c9b",
+          "#a4abb7",
+          "#c6cbd2",
+          "#eeeff1"
+        ]
+      },
+      "canvas": {
+        "role": "canvas",
+        "displayName": "canvas",
+        "canonical": "#fffdfe",
+        "tonalRamp": [
+          "#34091f",
+          "#5f1138",
+          "#a30052",
+          "#e00070",
+          "#ff1f8f",
+          "#ff5cad",
+          "#ff99cc",
+          "#fae5f0"
+        ]
+      },
+      "surface": {
+        "role": "surface",
+        "displayName": "surface",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#1f1f1f",
+          "#383838",
+          "#525252",
+          "#707070",
+          "#8f8f8f",
+          "#adadad",
+          "#cccccc",
+          "#f0f0f0"
+        ]
+      },
+      "line-strong": {
+        "role": "line-strong",
+        "displayName": "line-strong",
+        "canonical": "#c8ced3",
+        "tonalRamp": [
+          "#1c1f21",
+          "#34383c",
+          "#49525b",
+          "#64717d",
+          "#82909b",
+          "#a4aeb6",
+          "#c6cdd2",
+          "#eff0f1"
+        ]
+      },
+      "line-soft": {
+        "role": "line-soft",
+        "displayName": "line-soft",
+        "canonical": "#e8e8ec",
+        "tonalRamp": [
+          "#1d1d21",
+          "#34343c",
+          "#4a4a59",
+          "#66667b",
+          "#848499",
+          "#a6a6b5",
+          "#c7c7d1",
+          "#efeff1"
+        ]
+      },
+      "danger-soft": {
+        "role": "danger-soft",
+        "displayName": "danger-soft",
+        "canonical": "#ff9aa5",
+        "tonalRamp": [
+          "#34090e",
+          "#5f1119",
+          "#a30012",
+          "#e00018",
+          "#ff1f37",
+          "#ff5c6e",
+          "#ff99a4",
+          "#fae5e7"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "display",
+        "purpose": "Titre du hero"
+      },
+      "headline": {
+        "displayName": "headline",
+        "purpose": "h1 de page"
+      },
+      "title": {
+        "displayName": "title",
+        "purpose": "Titres de section"
+      },
+      "body": {
+        "displayName": "body",
+        "purpose": "Texte courant"
+      },
+      "label": {
+        "displayName": "label",
+        "purpose": "Surtitres"
+      }
+    },
+    "shadows": [
+      {
+        "name": "header",
+        "value": "0 6px 20px -10px rgb(7 30 46 / 0.3)",
+        "purpose": "Header après défilement"
+      },
+      {
+        "name": "mega-menu",
+        "value": "0 18px 30px -18px rgb(7 30 46 / 0.35)",
+        "purpose": "Méga-menu"
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-hero",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Transitions et apparitions"
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "375px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "nav",
+        "value": "1024px"
+      },
+      {
+        "name": "lg",
+        "value": "1280px"
+      },
+      {
+        "name": "2xl",
+        "value": "1920px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Bouton principal",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Action principale",
+      "html": "<button class=\"ds-btn\">Envoyer le message</button>",
+      "css": ".ds-btn{font-family:Poppins,sans-serif;font-size:13px;font-weight:700;text-transform:uppercase;border-radius:9999px;padding:12px 24px;cursor:pointer;background:#bb2282;color:#fff;border:0}.ds-btn:hover,.ds-btn:active{background:#8e165f}.ds-btn:focus-visible{outline:2px solid #071e2e;outline-offset:2px}"
+    },
+    {
+      "name": "Bouton contour",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Onglets et action secondaire",
+      "html": "<button class=\"ds-out\">Côte d’Ivoire</button>",
+      "css": ".ds-out{font-family:Poppins,sans-serif;font-size:13px;font-weight:700;text-transform:uppercase;border-radius:9999px;padding:12px 24px;cursor:pointer;background:transparent;color:#bb2282;border:1px solid #bb2282}.ds-out:hover,.ds-out:active{background:#bb2282;color:#fff}.ds-out:focus-visible{outline:2px solid #071e2e;outline-offset:2px}"
+    },
+    {
+      "name": "Champ",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Champ de formulaire",
+      "html": "<input class=\"ds-in\" placeholder=\"Votre nom\">",
+      "css": ".ds-in{font-family:Poppins,sans-serif;font-size:18px;color:#0f1415;background:#fff;border:1px solid #c8ced3;border-radius:16px;padding:14px 16px}.ds-in:focus-visible{border-color:#bb2282;outline:2px solid rgb(187 34 130/.4)}"
+    },
+    {
+      "name": "Lien de navigation",
+      "kind": "nav",
+      "refersTo": null,
+      "description": "Entrée du header",
+      "html": "<a class=\"ds-nav\" href=\"#\">Notre groupe</a>",
+      "css": ".ds-nav{font-family:Poppins,sans-serif;font-weight:700;text-transform:uppercase;text-decoration:none;color:#071e2e}.ds-nav:hover{text-decoration:underline}.ds-nav:focus-visible{outline:2px solid #071e2e;outline-offset:2px}"
+    },
+    {
+      "name": "Carte d’engagement",
+      "kind": "card",
+      "refersTo": null,
+      "description": "Engagement du groupe",
+      "html": "<article class=\"ds-card\"><h3>Accueil</h3><p>Une écoute attentive.</p></article>",
+      "css": ".ds-card{font-family:Poppins,sans-serif;background:#fff;border:1px solid #e8e8ec;border-radius:16px;padding:24px}.ds-card h3{color:#bb2282;font-size:11px;text-transform:uppercase}.ds-card p{color:#667080;font-size:12px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "La maison d'accueil",
+    "overview": "Un lieu calme où une famille est reçue puis orientée. Le ton est sobre, chaleureux et net : fonds clairs, bleu nuit pour poser les bandeaux et le pied de page, magenta de la marque pour indiquer où agir. Les photos fournies par le client montrent des agences, des villes et des gestes.",
+    "keyCharacteristics": [
+      "Une seule famille, Poppins.",
+      "Fonds clairs, rupture en bleu nuit.",
+      "Boutons en pilule, cartes aux coins arrondis.",
+      "Apparitions douces au défilement, coupées si l'utilisateur réduit les animations."
+    ],
+    "rules": [],
+    "dos": [
+      "**Do** garder un ton visuel sobre, chaleureux et net.",
+      "**Do** réserver le magenta aux actions, liens et repères."
+    ],
+    "donts": [
+      "**Don't** utiliser une imagerie morbide (noir dominant, croix, pierres tombales).",
+      "**Don't** vendre avec insistance (urgence, promotions, pop-ups).",
+      "**Don't** adopter un gabarit tech ou SaaS (dégradés, cartes à icônes, effets de verre)."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "8d277c137d192ecc153aa0dc81a3b167a2c2e2556b2a0605c9514c053bff0a23"
+  }
+}
