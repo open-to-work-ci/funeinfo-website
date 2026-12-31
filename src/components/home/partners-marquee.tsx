@@ -37,8 +37,8 @@ function Logos({ hidden = false }: { hidden?: boolean }) {
 }
 
 /**
- * Bande de logos partenaires en défilement continu (CSS pur). Pause au survol /
- * focus ; statique (liste centrée) avec prefers-reduced-motion. La seconde copie
+ * Bande de logos partenaires en défilement continu (CSS pur). Pause au survol,
+ * au focus et tant que le doigt reste posé ; statique (liste centrée) avec prefers-reduced-motion. La seconde copie
  * assure la boucle infinie et est masquée aux lecteurs d'écran.
  */
 export default function PartnersMarquee() {
@@ -47,7 +47,7 @@ export default function PartnersMarquee() {
       aria-label="Partenaires"
       className="overflow-hidden bg-surface py-fi-16 text-[clamp(0.55rem,0.35rem+0.65vw,1rem)]"
     >
-      <div className="group flex w-max animate-marquee pl-[3.5vw] hover:[animation-play-state:paused] focus-within:[animation-play-state:paused] motion-reduce:w-auto motion-reduce:animate-none motion-reduce:pl-0">
+      <div className="group flex w-max animate-marquee pl-[3.5vw] hover:[animation-play-state:paused] focus-within:[animation-play-state:paused] active:[animation-play-state:paused] motion-reduce:w-auto motion-reduce:animate-none motion-reduce:pl-0">
         <Logos />
         <Logos hidden />
       </div>

@@ -12,11 +12,14 @@ export default function HeroCountrySlide({
   background,
   active,
   enter,
+  load,
 }: {
   background: { src: string };
   active: boolean;
   /** Sens d'entrée : « up » (suivant, par le bas) ou « down » (précédent, par le haut). */
   enter: "up" | "down";
+  /** Charger la photo (diapositive affichée ou voisine). */
+  load: boolean;
 }) {
   return (
     <div
@@ -34,13 +37,16 @@ export default function HeroCountrySlide({
           active ? "scale-100" : "scale-110",
         )}
       >
-        <Image
+        {load && (
+          <Image
+            fetchPriority="low"
           src={background.src}
           alt=""
           fill
           sizes="100vw"
           className="object-cover"
         />
+          )}
       </div>
       <div className="absolute inset-0 bg-linear-to-r from-black/65 via-black/50 to-black/30" />
     </div>

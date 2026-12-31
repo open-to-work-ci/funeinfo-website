@@ -3,6 +3,7 @@ import { Poppins } from "next/font/google";
 import Footer from "@/components/footer/footer";
 import Header from "@/components/header/header";
 import JsonLd from "@/components/json-ld";
+import HydrationMark from "@/components/ui/hydration-mark";
 import CountriesProvider from "@/components/countries-provider";
 import { IS_INDEXABLE, SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE, SITE_URL, THEME_COLOR } from "@/lib/site";
 import { getCountries } from "@/lib/site-content";
@@ -70,6 +71,7 @@ export default async function RootLayout({
         >
           Aller au contenu
         </a>
+        <HydrationMark />
         <JsonLd />
         <Header />
         <main id="main" className="flex-1">

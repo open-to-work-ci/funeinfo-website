@@ -13,6 +13,7 @@
  * Pour une apparition simple, utiliser `<Reveal>` ; pour un compteur,
  * `home/count-up.tsx`.
  */
+import clsx from "clsx";
 import {
   motion,
   useScroll,
@@ -55,6 +56,7 @@ export function Stagger({
   }
   return (
     <Tag
+      data-motion
       className={className}
       variants={container(gap, delay)}
       initial="hidden"
@@ -82,7 +84,7 @@ export function StaggerItem({
     return <Static className={className}>{children}</Static>;
   }
   return (
-    <Tag className={className} variants={item}>
+    <Tag data-motion className={className} variants={item}>
       {children}
     </Tag>
   );
@@ -99,6 +101,7 @@ export function ImageReveal({
   if (reduce) return <div className={className}>{children}</div>;
   return (
     <motion.div
+      data-motion
       className={className}
       initial={{ opacity: 0, scale: 1.06 }}
       whileInView={{ opacity: 1, scale: 1 }}
@@ -143,16 +146,13 @@ export function HoverLift({
   children: ReactNode;
   className?: string;
 }) {
-  const reduce = useReducedMotion();
+  // La zone survolée ne bouge pas (pas de clignotement au bord) : seul l'intérieur monte.
   return (
-    <motion.div
-      className={className}
-      whileHover={reduce ? undefined : { y: -6 }}
-      whileFocus={reduce ? undefined : { y: -6 }}
-      transition={{ duration: 0.25, ease }}
-    >
-      {children}
-    </motion.div>
+    <div className={clsx("group/lift", className)}>
+      <div className="h-full transition-transform duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:group-hover/lift:-translate-y-1.5 motion-safe:group-focus-within/lift:-translate-y-1.5 motion-reduce:transition-none">
+        {children}
+      </div>
+    </div>
   );
 }
 
@@ -163,6 +163,7 @@ export function TextLines({
   maskClassName,
   delay = 0,
   on = "view",
+  play = true,
 }: {
   lines: ReactNode[];
   className?: string;
@@ -174,8 +175,27 @@ export function TextLines({
   delay?: number;
   /** `view` : à l'entrée dans l'écran (défaut) ; `mount` : au montage (hero, toujours visible). */
   on?: "view" | "mount";
+  /** Avec `on="mount"` : retirer puis remettre rejoue l'animation sans recréer le texte. */
+  play?: boolean;
 }) {
   const reduce = useReducedMotion();
+  if (on === "mount" && !reduce) {
+    // En CSS : la ligne monte dès le premier affichage, sans attendre le JavaScript.
+    return (
+      <span className={className}>
+        {lines.map((line, i) => (
+          <span key={i} className={`block overflow-hidden ${maskClassName ?? ""}`}>
+            <span
+              className={`block motion-reduce:animate-none ${play ? "animate-line-up" : ""} ${lineClassName ?? ""}`}
+              style={{ animationDelay: `${delay + i * 0.12}s` }}
+            >
+              {line}
+            </span>
+          </span>
+        ))}
+      </span>
+    );
+  }
   if (reduce) {
     return (
       <span className={className}>
@@ -196,11 +216,11 @@ export function TextLines({
           key={i}
           className={`block overflow-hidden ${maskClassName ?? ""}`}
           initial="hidden"
-          {...(on === "mount"
-            ? { animate: "show" }
-            : { whileInView: "show", viewport: { once: true, amount: 0.1 } })}
+          whileInView="show"
+          viewport={{ once: true, amount: 0.1 }}
         >
           <motion.span
+            data-motion
             className={`block ${lineClassName ?? ""}`}
             variants={{
               hidden: { y: "110%" },

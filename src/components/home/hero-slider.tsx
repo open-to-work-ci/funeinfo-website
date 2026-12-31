@@ -30,7 +30,8 @@ const isEditable = (el: EventTarget | null) =>
  * Hero de l'accueil à la hauteur de l'écran (moins le header) : slide 1 (carte du monde)
  * puis les 4 pays (photo de fond, panneau de couleur, carte qui glisse avec parallaxe).
  * Défilement automatique jusqu'à la dernière slide, en pause au survol / focus clavier,
- * désactivé si prefers-reduced-motion. Flèches gauche/droite et boutons pour naviguer.
+ * arrêté dès que le
+ * visiteur agit, suspendu hors écran, désactivé si prefers-reduced-motion. Flèches gauche/droite et boutons pour naviguer.
  * Desktop (lg) : photo à gauche, panneau à droite, carte à cheval. Mobile / tablette :
  * photo + infos en haut, panneau en bas, carte à cheval sur la jonction.
  */
@@ -48,6 +49,9 @@ export default function HeroSlider({ map }: { map: ReactNode }) {
   const rootRef = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
   const paused = hovered || focused;
+  // Dès que le visiteur agit (flèches, glissement, clic), le défilement ne reprend plus :
+  // le numéro qu'il lit ne change pas sous son doigt.
+  const [stopped, setStopped] = useState(false);
 
   // Sens du dernier changement (1 : suivant, -1 : précédent) et compteur de changements :
   // les balayages entrent par le bas en avant, par le haut en arrière ; seq = 0 : rien n'a bougé.
@@ -61,13 +65,21 @@ export default function HeroSlider({ map }: { map: ReactNode }) {
     setActive((a) => (a - 1 + total) % total);
   }, []);
   const enter = nav.dir === 1 ? "up" : "down";
+  const manualNext = useCallback(() => {
+    setStopped(true);
+    next();
+  }, [next]);
+  const manualPrev = useCallback(() => {
+    setStopped(true);
+    prev();
+  }, [prev]);
 
   // Autoplay en boucle ; après un changement, la tenue démarre à la fin de la transition.
   useEffect(() => {
-    if (reduce || paused) return;
+    if (reduce || paused || stopped || !inView) return;
     const id = window.setTimeout(next, HOLD_MS + (active > 0 ? TRANSITION_MS : 0));
     return () => window.clearTimeout(id);
-  }, [active, paused, reduce, next]);
+  }, [active, paused, stopped, inView, reduce, next]);
 
   useEffect(() => {
     const el = rootRef.current;
@@ -82,14 +94,16 @@ export default function HeroSlider({ map }: { map: ReactNode }) {
     if (!inView) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || isEditable(e.target)) return;
-      if (e.key === "ArrowRight") next();
-      else if (e.key === "ArrowLeft") prev();
+      if (e.key === "ArrowRight") manualNext();
+      else if (e.key === "ArrowLeft") manualPrev();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [inView, next, prev]);
+  }, [inView, manualNext, manualPrev]);
 
   const activeCountry = active - 1;
+  // Les photos des autres diapositives attendent leur tour (la précédente et la suivante sont prêtes).
+  const isNear = (slide: number) => [0, 1, total - 1].includes((slide - active + total) % total);
 
   // Glissement au doigt (flèches masquées sur mobile) : événements pointeur + `touch-action: pan-y`
   // (le navigateur garde le défilement vertical et nous laisse le geste horizontal). Pendant le
@@ -122,8 +136,8 @@ export default function HeroSlider({ map }: { map: ReactNode }) {
     if (!g || cancelled || !g.horizontal) return;
     const dx = e.clientX - g.x;
     if (Math.abs(dx) < SWIPE_PX) return;
-    if (dx < 0) next();
-    else prev();
+    if (dx < 0) manualNext();
+    else manualPrev();
   };
   const dragStyle = dragX ? { transform: `translateX(${dragX}px)`, transition: "none" } : undefined;
 
@@ -143,7 +157,9 @@ export default function HeroSlider({ map }: { map: ReactNode }) {
           e.preventDefault();
           e.stopPropagation();
           dragged.current = false;
+          return;
         }
+        setStopped(true);
       }}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
@@ -168,7 +184,7 @@ export default function HeroSlider({ map }: { map: ReactNode }) {
 
       {/* Photos de fond : chaque slide pays occupe tout le hero (plus de panneau de couleur). */}
       {slides.map((s, i) => (
-        <HeroCountrySlide key={s.countryId} background={s.background} active={i === activeCountry} enter={enter} />
+        <HeroCountrySlide key={s.countryId} background={s.background} active={i === activeCountry} enter={enter} load={isNear(i + 1)} />
       ))}
 
       {/* Zone haute : infos (desktop : calques posés sur tout le hero). */}
@@ -202,7 +218,7 @@ export default function HeroSlider({ map }: { map: ReactNode }) {
           )}
         >
           {slides.map((s, i) => (
-            <HeroCountryCard key={s.countryId} image={s.country.images[0]} offset={i + 1 - active} />
+            <HeroCountryCard key={s.countryId} image={s.country.images[0]} offset={i + 1 - active} load={isNear(i + 1) || (i + 1 - active + total) % total === 2} />
           ))}
         </div>
       </div>
@@ -210,8 +226,8 @@ export default function HeroSlider({ map }: { map: ReactNode }) {
       {/* Zone basse : boutons (desktop et tablette). */}
       <div className="relative pb-8 pt-[calc(31%+1.5rem)] md:pt-[calc(25%+1.5rem)] lg:contents">
         <HeroControls
-          onPrev={prev}
-          onNext={next}
+          onPrev={manualPrev}
+          onNext={manualNext}
           className="relative px-[8%] lg:absolute lg:bottom-[clamp(1.5rem,12%,12rem)] lg:left-[54%] lg:p-0"
         />
       </div>

@@ -29,6 +29,7 @@ export const CONTACT_MESSAGES = {
   subject: "Veuillez choisir un sujet.",
   message: "Votre message doit contenir au moins 10 caractères.",
   consent: "Veuillez accepter la politique de confidentialité pour envoyer votre message.",
+  invalid: "Certains champs ont été refusés. Vérifiez votre saisie.",
   success: "Merci ! Votre message a bien été envoyé. Nous vous répondons au plus vite.",
   unavailable: "L’envoi est momentanément indisponible. Écrivez-nous à contact@fune.info ou appelez l’agence de votre pays (coordonnées ci-contre).",
   rateLimited: "Trop de tentatives. Veuillez réessayer dans quelques minutes.",

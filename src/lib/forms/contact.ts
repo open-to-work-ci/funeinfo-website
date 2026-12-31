@@ -7,6 +7,25 @@ import {
 } from "@/lib/contact-types";
 import { postToSiteApi } from "@/lib/site-api-post";
 
+/** Noms de champs de l'API → noms du formulaire. */
+const FIELDS: Record<string, keyof ContactState["errors"]> = {
+  nom: "name",
+  email: "email",
+  sujet: "subject",
+  message: "message",
+  consentement: "consent",
+};
+
+async function refusedFields(res: Response): Promise<ContactState["errors"]> {
+  const body = (await res.json().catch(() => null)) as { fieldErrors?: { field?: string }[] } | null;
+  const errors: ContactState["errors"] = {};
+  for (const { field } of body?.fieldErrors ?? []) {
+    const name = field ? FIELDS[field] : undefined;
+    if (name) errors[name] = CONTACT_MESSAGES[name];
+  }
+  return errors;
+}
+
 export async function sendContactMessage(
   _prev: ContactState,
   formData: FormData,
@@ -37,6 +56,7 @@ export async function sendContactMessage(
     { contentType: "application/json" },
   );
   if (res?.status === 429) return { status: "error", message: CONTACT_MESSAGES.rateLimited, errors: {}, values };
+  if (res?.status === 422) return { status: "error", message: CONTACT_MESSAGES.invalid, errors: await refusedFields(res), values };
   // Seul un 201 vaut réception : jamais de faux succès.
   if (res?.status !== 201) return { status: "error", message: CONTACT_MESSAGES.unavailable, errors: {}, values };
   return { status: "success", message: CONTACT_MESSAGES.success, errors: {}, values: { name: "", email: "", subject: "", message: "" } };
