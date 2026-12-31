@@ -11,6 +11,7 @@ export default function JoinUsPanel({ className }: { className?: string }) {
   const reduce = useReducedMotion();
   return (
     <motion.div
+      data-motion
       aria-hidden
       className={className}
       style={{ originX: 0 }}

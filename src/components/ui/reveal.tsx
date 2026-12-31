@@ -34,6 +34,7 @@ export default function Reveal({
   if (reduce) return <div className={className}>{children}</div>;
   return (
     <motion.div
+      data-motion
       className={className}
       initial={{ opacity: 0, ...offsets[direction] }}
       whileInView={{ opacity: 1, x: 0, y: 0 }}

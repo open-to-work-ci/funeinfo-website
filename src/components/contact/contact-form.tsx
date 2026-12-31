@@ -54,6 +54,8 @@ export default function ContactForm({ country }: { country: string }) {
   const form = useRef<HTMLFormElement>(null);
   useEffect(() => {
     if (state.status === "success") form.current?.reset();
+    // Après un refus, le curseur va sur le premier champ à corriger (visible et annoncé).
+    else form.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
   }, [state]);
 
   // Envoi manuel : React ne réinitialise pas le formulaire, la saisie reste entière après un échec.
@@ -91,6 +93,7 @@ export default function ContactForm({ country }: { country: string }) {
             type="email"
             autoComplete="email"
             required
+            maxLength={254}
             placeholder="Votre e-mail"
             defaultValue={values.email}
             aria-invalid={!!errors.email}

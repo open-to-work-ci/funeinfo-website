@@ -20,6 +20,7 @@ export default function BannerSlide({
   if (reduce) return <div>{children}</div>;
   return (
     <motion.div
+      data-motion
       initial={{ opacity: 0, x: from === "right" ? "7%" : "-7%" }}
       whileInView={{ opacity: 1, x: 0 }}
       viewport={{ once: true, amount: 0.2 }}

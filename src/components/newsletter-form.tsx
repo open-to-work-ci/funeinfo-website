@@ -4,12 +4,14 @@ import { useActionState } from "react";
 import Button from "@/components/ui/button";
 import { FOOTER } from "@/content/footer";
 import { subscribeToNewsletter } from "@/lib/forms/newsletter";
-import { NEWSLETTER_INITIAL_STATE } from "@/lib/newsletter-types";
+import { NEWSLETTER_INITIAL_STATE, NEWSLETTER_MESSAGES } from "@/lib/newsletter-types";
 
 export default function NewsletterForm() {
   const [state, action, pending] = useActionState(subscribeToNewsletter, NEWSLETTER_INITIAL_STATE);
   const { newsletter } = FOOTER;
-  const invalid = state.status === "error";
+  const failed = state.status === "error";
+  // Une panne du service ne rend pas l'adresse saisie invalide.
+  const invalid = failed && state.message === NEWSLETTER_MESSAGES.invalid;
 
   return (
     <form action={action} noValidate className="relative flex flex-col items-start gap-[0.5rem]">
@@ -22,6 +24,7 @@ export default function NewsletterForm() {
         type="email"
         autoComplete="email"
         required
+        maxLength={254}
         defaultValue={state.email}
         aria-invalid={invalid}
         aria-describedby="newsletter-status"
@@ -45,7 +48,7 @@ export default function NewsletterForm() {
       <p
         id="newsletter-status"
         aria-live="polite"
-        className={`min-h-4 text-kicker lg:absolute lg:left-0 lg:top-full lg:mt-1 lg:w-max lg:max-w-[16rem] ${invalid ? "text-danger-soft" : "text-surface"}`}
+        className={`min-h-4 text-kicker lg:absolute lg:left-0 lg:top-full lg:mt-1 lg:w-max lg:max-w-[16rem] ${failed ? "text-danger-soft" : "text-surface"}`}
       >
         {state.message}
       </p>

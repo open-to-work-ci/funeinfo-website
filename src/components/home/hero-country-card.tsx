@@ -18,9 +18,12 @@ const SLOTS = 5;
 export default function HeroCountryCard({
   image,
   offset,
+  load,
 }: {
   image: CountryImage;
   offset: number;
+  /** Charger la photo (diapositive affichée ou voisine). */
+  load: boolean;
 }) {
   const pos = ((((offset + 1) % SLOTS) + SLOTS) % SLOTS) - 1;
   const shown = pos <= 1;
@@ -39,13 +42,16 @@ export default function HeroCountryCard({
           className="absolute inset-y-0 -inset-x-[10%] transition-transform duration-[900ms] ease-hero motion-reduce:transition-none"
           style={{ transform: `translateX(${Math.max(pos, -1) * -7}%)` }}
         >
+          {load && (
           <Image
+            fetchPriority="low"
             src={image.src}
             alt={pos === 0 ? image.alt : ""}
             fill
             sizes="(min-width: 1024px) 41vw, (min-width: 768px) 63vw, 75vw"
             className="object-cover"
           />
+          )}
         </div>
       </div>
     </div>

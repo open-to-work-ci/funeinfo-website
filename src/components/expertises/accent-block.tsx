@@ -19,6 +19,7 @@ export default function AccentBlock({ side }: { side: "left" | "right" }) {
   if (reduce) return <div aria-hidden="true" className={className} />;
   return (
     <motion.div
+      data-motion
       aria-hidden="true"
       className={className}
       style={{ transformOrigin: side }}

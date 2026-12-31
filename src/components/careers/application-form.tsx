@@ -1,6 +1,6 @@
 "use client";
 
-import { startTransition, useActionState, type FormEvent, type InputHTMLAttributes } from "react";
+import { startTransition, useActionState, useEffect, useRef, type FormEvent, type InputHTMLAttributes } from "react";
 import Link from "next/link";
 import Button from "@/components/ui/button";
 import { HR_EMAIL, SPONTANEOUS_PATH } from "@/content/jobs";
@@ -28,6 +28,14 @@ function ErrorText({ id, error }: { id: string; error?: string }) {
 export default function ApplicationForm({ offer }: { offer?: string }) {
   const [state, action, pending] = useActionState(sendApplication, APPLICATION_INITIAL_STATE);
   const { errors } = state;
+  const form = useRef<HTMLFormElement>(null);
+  const success = useRef<HTMLParagraphElement>(null);
+  // Après un refus, le curseur va sur le premier champ à corriger ; après un envoi réussi, sur la
+  // confirmation qui remplace le formulaire.
+  useEffect(() => {
+    if (state.status === "success") success.current?.focus();
+    else form.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
+  }, [state]);
 
   // Envoi manuel : le formulaire n'est pas réinitialisé, la saisie et le fichier choisi restent après un échec.
   function onSubmit(event: FormEvent<HTMLFormElement>) {
@@ -38,7 +46,7 @@ export default function ApplicationForm({ offer }: { offer?: string }) {
 
   if (state.status === "success") {
     return (
-      <p role="status" className="rounded-md bg-card p-fi-24 text-body text-navy">
+      <p ref={success} tabIndex={-1} role="status" className="rounded-md bg-card p-fi-24 text-body text-navy">
         {state.message}
       </p>
     );
@@ -65,11 +73,11 @@ export default function ApplicationForm({ offer }: { offer?: string }) {
   };
 
   return (
-    <form action={action} onSubmit={onSubmit} noValidate className="flex max-w-[44rem] flex-col gap-4">
+    <form ref={form} action={action} onSubmit={onSubmit} noValidate className="flex max-w-[44rem] flex-col gap-4">
       {offer && <input type="hidden" name="offer" value={offer} />}
       {field("name", "Nom et prénoms", { type: "text", autoComplete: "name", required: true, maxLength: APPLICATION_LIMITS.name })}
       <div className="grid gap-4 md:grid-cols-2">
-        {field("email", "E-mail", { type: "email", autoComplete: "email", required: true })}
+        {field("email", "E-mail", { type: "email", autoComplete: "email", required: true, maxLength: 254 })}
         {field("phone", "Téléphone", { type: "tel", autoComplete: "tel", required: true, maxLength: 25 })}
       </div>
       <div>

@@ -5,8 +5,8 @@ import { TextLines } from "@/components/ui/motion";
 
 /**
  * Texte d'une slide : titre en 4 lignes (2 en gras, 2 en léger) + sous-titre.
- * La slide active monte ligne par ligne (`TextLines`, remonté à chaque activation) ;
- * les slides inactives restent statiques pour que le fondu sortant garde le texte.
+ * La slide active monte ligne par ligne (`TextLines`, rejoué à chaque activation) ;
+ * une slide inactive garde son texte immobile pendant le fondu sortant.
  */
 export default function HeroSlideText({ slide, active }: { slide: HeroIntro; active: boolean }) {
   const lines = [
@@ -28,28 +28,15 @@ export default function HeroSlideText({ slide, active }: { slide: HeroIntro; act
   ];
   const sub = "mt-3 max-w-[44rem] font-poppins text-hero-sub font-bold leading-snug md:mt-fi-24";
 
-  if (active) {
-    return (
-      <>
-        <p className="font-poppins text-hero-title uppercase leading-[0.97]">
-          <TextLines lines={lines} on="mount" />
-        </p>
-        <p className={sub}>
-          <TextLines lines={[slide.subtitle]} on="mount" delay={0.5} />
-        </p>
-      </>
-    );
-  }
+  // Mêmes éléments, active ou non : rien n'est recréé (le navigateur ne recompte pas un nouvel affichage).
   return (
     <>
       <p className="font-poppins text-hero-title uppercase leading-[0.97]">
-        {lines.map((line, i) => (
-          <span key={i} className="block">
-            {line}
-          </span>
-        ))}
+        <TextLines lines={lines} on="mount" play={active} />
       </p>
-      <p className={sub}>{slide.subtitle}</p>
+      <p className={sub}>
+        <TextLines lines={[slide.subtitle]} on="mount" delay={0.5} play={active} />
+      </p>
     </>
   );
 }

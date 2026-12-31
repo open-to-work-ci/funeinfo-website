@@ -9,7 +9,7 @@
  * (le contenu ne saute donc pas quand la barre se compacte).
  */
 import { Menu, X } from "lucide-react";
-import { motion, useMotionValueEvent, useScroll } from "motion/react";
+import { useMotionValueEvent, useScroll } from "motion/react";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import HeaderLogo from "./header-logo";
@@ -77,13 +77,11 @@ export default function Header() {
 
   return (
     <div className="h-header">
-      <motion.header
+      {/* Entrée en CSS : le header reste visible même si le JavaScript tarde ou échoue. */}
+      <header
         ref={barRef}
-        initial={{ y: -24, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
         data-shadow={compact || open}
-        className="fixed inset-x-0 top-0 z-50 border-b border-hairline bg-surface transition-shadow duration-300 data-[shadow=true]:shadow-[0_6px_20px_-10px_rgb(7_30_46/0.3)] motion-reduce:transition-none"
+        className="fixed inset-x-0 top-0 z-50 animate-header-in motion-reduce:animate-none border-b border-hairline bg-surface transition-shadow duration-300 data-[shadow=true]:shadow-[0_6px_20px_-10px_rgb(7_30_46/0.3)] motion-reduce:transition-none"
       >
         <div
           data-compact={compact}
@@ -126,7 +124,7 @@ export default function Header() {
           isActive={isActive}
           onNavigate={close}
         />
-      </motion.header>
+      </header>
     </div>
   );
 }

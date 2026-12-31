@@ -42,6 +42,19 @@
   /* Accueil */
   --color-scrim: rgb(0 0 0 / 0.5); /* calque sombre du hero */
   --animate-marquee: marquee 40s linear infinite;
+  --animate-header-in: header-in 500ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  --animate-line-up: line-up 800ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  @keyframes line-up {
+    from {
+      transform: translateY(110%);
+    }
+  }
+  @keyframes header-in {
+    from {
+      opacity: 0;
+      transform: translateY(-24px);
+    }
+  }
   @keyframes marquee {
     to {
       transform: translateX(-50%);
@@ -308,5 +321,19 @@ html {
 @media (prefers-reduced-motion: reduce) {
   [data-wave] [data-network="true"] {
     animation: none;
+  }
+}
+
+/*
+ * Filet de sécurité des apparitions : le serveur rend ces blocs masqués. Si le JavaScript est absent,
+ * échoue ou n'a toujours pas démarré après 4 s, ils s'affichent (une animation CSS l'emporte sur le style en ligne).
+ */
+html:not([data-hydrated]) [data-motion] {
+  animation: motion-failsafe 1ms linear 4s forwards;
+}
+@keyframes motion-failsafe {
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
